@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ledger Duel: a trilingual game about the real differences between Spanish and French accounting.">
+  <meta name="theme-color" content="#0c1320">
+  <title>Ledger Duel · Spain vs France</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c1320'/%3E%3Cpath d='M32 12v40M18 22h28M22 22l-6 13h12l-6-13Zm20 0-6 13h12l-6-13Z' fill='none' stroke='%23e0b15d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M7 7l-3 6h6L7 7ZM17 7l-3 6h6l-3-6Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.35-7-9.5A3.9 3.9 0 0 1 12 7.1 3.9 3.9 0 0 1 19 10.5C19 15.65 12 20 12 20Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c3.3 0 6-2.4 6-5.6 0-4.4-4.5-6.9-4.2-11.4-2.6 1.5-4.3 4.3-4.3 7.1 0 1.4.4 2.4.4 2.4S8 12.4 8 10.2C6.8 11.9 6 13.9 6 15.4 6 18.6 8.7 21 12 21Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.9 7.8-7 9.8-4.1-2-7-5.4-7-9.8V6l7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M10 17h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6v-7Z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></symbol>
+    <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M6 21h12M8 17h8l-1-6h-6l-1 6ZM10 11V7a2 2 0 1 1 4 0v4"/></symbol>
+  </svg>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-es"></span>
+    <span class="orb orb-fr"></span>
+    <span class="grain"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <button class="brand" type="button" data-action="home" aria-label="Ledger Duel home" data-i18n-aria="brand_home">
+        <span class="brand-mark"><svg class="icon"><use href="#i-scale"/></svg></span>
+        <span class="brand-text">
+          <strong data-i18n="brand">Ledger Duel</strong>
+          <small data-i18n="tagline">Spain vs France · Accounting edition</small>
+        </span>
+      </button>
+      <nav class="topnav" aria-label="Main navigation" data-i18n-aria="main_nav">
+        <button class="nav-btn" type="button" data-action="home" data-i18n="nav_play">Play</button>
+        <button class="nav-btn" type="button" data-action="codex" data-i18n="nav_codex">Codex</button>
+        <button class="nav-btn" type="button" data-action="how" data-i18n="nav_how">How to play</button>
+      </nav>
+      <div class="topbar-tools">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="language_label">
+          <button type="button" data-lang-btn="es" aria-pressed="false" title="Español">ES</button>
+          <button type="button" data-lang-btn="fr" aria-pressed="false" title="Français">FR</button>
+          <button type="button" data-lang-btn="en" aria-pressed="true" title="English">EN</button>
+        </div>
+        <button class="icon-btn" type="button" id="soundBtn" aria-pressed="true" aria-label="Sound on">
+          <svg class="icon icon-sound"><use href="#i-sound"/></svg>
+          <svg class="icon icon-mute"><use href="#i-mute"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="screen is-active" data-screen="home">
+      <div class="wrap home-wrap">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="home_eyebrow">Cross-border accounting challenge</span></p>
+            <h1 class="hero-title">
+              <span data-i18n="home_title_1">Two countries.</span><br>
+              <span data-i18n="home_title_2">Two ledgers.</span><br>
+              <em data-i18n="home_title_3">One you.</em>
+            </h1>
+            <p class="hero-sub" data-i18n="home_sub">Decode the real differences between Spain's PGC and France's PCG. Build a streak, dodge number traps, and become the accountant who can read both books.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-action="start-challenge">
+                <span data-i18n="home_cta">Start the challenge</span>
+                <svg class="icon"><use href="#i-arrow"/></svg>
+              </button>
+              <button class="btn btn-ghost" type="button" data-action="start-practice">
+                <svg class="icon"><use href="#i-book"/></svg>
+                <span data-i18n="home_practice">Practice mode</span>
+              </button>
+              <button class="btn btn-text" type="button" data-action="codex">
+                <span data-i18n="home_codex">Open the codex</span>
+                <svg class="icon"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+            <div class="hero-stats" aria-label="Your stats" data-i18n-aria="stats_label">
+              <div class="stat"><strong id="statBest">—</strong><span data-i18n="home_best">Personal best</span></div>
+              <div class="stat"><strong id="statRuns">0</strong><span data-i18n="home_runs">Runs played</span></div>
+              <div class="stat"><strong id="statAccuracy">—</strong><span data-i18n="home_acc">Best accuracy</span></div>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-halo"></div>
+            <div class="art-card art-card-es">
+              <div class="art-top"><span class="flag-pill flag-es">ES</span><span>PGC</span></div>
+              <div class="art-row"><span>430</span><strong>Clientes</strong></div>
+              <div class="art-row"><span>477</span><strong>IVA repercutido</strong></div>
+              <div class="art-row"><span>100</span><strong>Capital social</strong></div>
+              <div class="art-foot"><span>IVA</span><b>21%</b></div>
+            </div>
+            <div class="art-card art-card-fr">
+              <div class="art-top"><span class="flag-pill flag-fr">FR</span><span>PCG</span></div>
+              <div class="art-row"><span>411</span><strong>Clients</strong></div>
+              <div class="art-row"><span>44571</span><strong>TVA collectée</strong></div>
+              <div class="art-row"><span>101</span><strong>Capital social</strong></div>
+              <div class="art-foot"><span>TVA</span><b>20%</b></div>
+            </div>
+            <div class="art-seal"><span>VS</span><small>2026</small></div>
+            <div class="art-spark art-spark-1">+150</div>
+            <div class="art-spark art-spark-2">x2</div>
+            <div class="art-spark art-spark-3">✓</div>
+          </div>
+        </div>
+
+        <section class="skills" aria-labelledby="skillsTitle">
+          <div class="section-head">
+            <h2 id="skillsTitle" data-i18n="home_skills_title">What you'll master</h2>
+            <p data-i18n="home_skills_sub">Six case files. The differences that actually trip people up.</p>
+          </div>
+          <div class="skill-grid">
+            <div class="skill-chip"><svg class="icon"><use href="#i-chart"/></svg><span data-i18n="skill_charts">Chart of accounts</span></div>
+            <div class="skill-chip"><svg class="icon"><use href="#i-book"/></svg><span data-i18n="skill_statements">Financial statements</span></div>
+            <div class="skill-chip"><svg class="icon"><use href="#i-shield"/></svg><span data-i18n="skill_rules">Rules &amp; provisions</span></div>
+            <div class="skill-chip"><svg class="icon"><use href="#i-globe"/></svg><span data-i18n="skill_tax">IVA vs TVA</span></div>
+            <div class="skill-chip"><svg class="icon"><use href="#i-spark"/></svg><span data-i18n="skill_vocab">Vocabulary</span></div>
+            <div class="skill-chip"><svg class="icon"><use href="#i-flame"/></svg><span data-i18n="skill_traps">Number traps</span></div>
+          </div>
+        </section>
+
+        <section class="how-strip" aria-labelledby="howStripTitle">
+          <div class="section-head">
+            <h2 id="howStripTitle" data-i18n="home_how_title">Three lives. Twelve files. One deadline at a time.</h2>
+            <p data-i18n="home_how_sub">Answer fast, keep the streak alive, and spend your power-ups wisely.</p>
+          </div>
+          <div class="how-grid home-how-grid">
+            <div class="how-card"><span class="how-num">01</span><div><strong data-i18n="home_how_1_t">Read the file</strong><p data-i18n="home_how_1_d">Each question is a cross-border case: accounts, statements, VAT, provisions or vocabulary.</p></div></div>
+            <div class="how-card"><span class="how-num">02</span><div><strong data-i18n="home_how_2_t">Keep the streak</strong><p data-i18n="home_how_2_d">Correct answers build a multiplier. Three in a row turns up the heat.</p></div></div>
+            <div class="how-card"><span class="how-num">03</span><div><strong data-i18n="home_how_3_t">Spend smart</strong><p data-i18n="home_how_3_d">Use 50/50, a mentor hint, or a timer freeze — then finish the file.</p></div></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- PLAY -->
+    <section class="screen" data-screen="play">
+      <div class="wrap game-wrap">
+        <div class="game-topline">
+          <button class="back-btn" type="button" data-action="quit">
+            <svg class="icon"><use href="#i-x"/></svg>
+            <span data-i18n="play_quit">Quit</span>
+          </button>
+          <div class="game-tags">
+            <span class="mode-chip" id="modeChip">Challenge</span>
+            <span class="round-chip" id="roundChip">File 1 / 12</span>
+          </div>
+        </div>
+
+        <div class="hud" id="hud">
+          <div class="hud-item hud-score">
+            <span class="hud-label" data-i18n="play_score">Score</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="hud-item hud-streak" id="streakHud">
+            <span class="hud-label" data-i18n="play_streak">Streak</span>
+            <strong><svg class="icon"><use href="#i-flame"/></svg><span id="streakValue">0</span><small id="multiplierValue">x1</small></strong>
+          </div>
+          <div class="hud-item hud-lives" id="livesHud">
+            <span class="hud-label" data-i18n="play_lives">Lives</span>
+            <div id="livesValue" class="hearts" aria-label="3 lives"></div>
+          </div>
+          <div class="hud-item hud-timer" id="timerHud">
+            <span class="hud-label" data-i18n="play_time">Time</span>
+            <div class="timer-ring">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle class="ring-bg" cx="32" cy="32" r="27"/>
+                <circle class="ring-fg" id="ringFg" cx="32" cy="32" r="27"/>
+              </svg>
+              <span id="timerText">20</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-track" id="progressTrack" aria-hidden="true"></div>
+
+        <article class="question-card" id="questionCard" tabindex="-1">
+          <div class="card-top">
+            <span class="cat-chip" id="catChip">Chart of accounts</span>
+            <span class="focus-chip" id="focusChip">607</span>
+            <span class="boss-chip" id="bossChip" hidden><svg class="icon"><use href="#i-flame"/></svg><span data-i18n="play_boss">Final file · ×2</span></span>
+          </div>
+          <h2 class="question-text" id="questionText">Loading the file…</h2>
+          <div class="hint-box" id="hintBox" hidden></div>
+          <div class="answers" id="answers" role="group" aria-label="Answer choices" data-i18n-aria="answers_label"></div>
+
+          <div class="feedback" id="feedback" hidden aria-live="polite">
+            <div class="feedback-head">
+              <span class="feedback-icon" id="feedbackIcon" aria-hidden="true"></span>
+              <strong id="feedbackTitle"></strong>
+              <span class="points-pop" id="pointsPop"></span>
+            </div>
+            <p id="feedbackText"></p>
+            <div class="feedback-meta">
+              <span class="source-chip" id="sourceChip"></span>
+              <span class="mentor"><span class="mentor-avatar" id="mentorAvatar">ES</span><span id="mentorText"></span></span>
+            </div>
+            <button class="btn btn-primary feedback-next" type="button" id="nextBtn" data-action="next">
+              <span data-i18n="feedback_next">Next file</span>
+              <svg class="icon"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <div class="powerbar" id="powerbar">
+          <button class="power-btn" type="button" data-power="fifty">
+            <span class="power-icon power-icon-50">50</span>
+            <span class="power-copy"><strong data-i18n="power_fifty">50 / 50</strong><small data-i18n="power_fifty_sub">Remove two wrong answers</small></span>
+            <b id="countFifty">1</b>
+          </button>
+          <button class="power-btn" type="button" data-power="hint">
+            <span class="power-icon"><svg class="icon"><use href="#i-spark"/></svg></span>
+            <span class="power-copy"><strong data-i18n="power_hint">Mentor hint</strong><small data-i18n="power_hint_sub">Reveal a clue</small></span>
+            <b id="countHint">1</b>
+          </button>
+          <button class="power-btn" type="button" data-power="freeze">
+            <span class="power-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+            <span class="power-copy"><strong data-i18n="power_freeze">Freeze</strong><small data-i18n="power_freeze_sub">Add 8 seconds</small></span>
+            <b id="countFreeze">1</b>
+          </button>
+        </div>
+        <p class="key-hint" data-i18n="play_keys">Tip: press 1–4 to answer, H for a hint, F to freeze, X for 50/50.</p>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="screen" data-screen="result">
+      <div class="wrap result-wrap">
+        <div class="result-card">
+          <div class="result-head">
+            <div class="rank-seal" id="rankSeal">
+              <svg class="icon"><use href="#i-trophy"/></svg>
+              <span id="rankNumber">01</span>
+            </div>
+            <p class="eyebrow" data-i18n="result_eyebrow">File closed</p>
+            <h1 id="resultRank">Junior Accountant</h1>
+            <p id="resultSub">The basics are there. The traps are next.</p>
+          </div>
+
+          <div class="result-stats">
+            <div><strong id="resultScore">0</strong><span data-i18n="result_score">Score</span></div>
+            <div><strong id="resultAccuracy">0%</strong><span data-i18n="result_accuracy">Accuracy</span></div>
+            <div><strong id="resultCorrect">0/0</strong><span data-i18n="result_correct">Correct</span></div>
+            <div><strong id="resultStreak">0</strong><span data-i18n="result_streak">Best streak</span></div>
+          </div>
+          <div class="new-best" id="newBest" hidden data-i18n="result_new_best">New personal best!</div>
+
+          <div class="stamps" id="stamps"></div>
+
+          <div class="review" id="reviewSection">
+            <h2 data-i18n="result_review">Review the file</h2>
+            <div id="reviewList"></div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn-primary" type="button" data-action="play-again">
+              <span data-i18n="result_play_again">Play again</span>
+              <svg class="icon"><use href="#i-arrow"/></svg>
+            </button>
+            <button class="btn btn-ghost" type="button" data-action="start-practice">
+              <svg class="icon"><use href="#i-book"/></svg>
+              <span data-i18n="result_practice">Practice mode</span>
+            </button>
+            <button class="btn btn-ghost" type="button" data-action="codex">
+              <span data-i18n="result_codex">Open the codex</span>
+            </button>
+            <button class="btn btn-text" type="button" data-action="share">
+              <span data-i18n="result_share">Share result</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CODEX -->
+    <section class="screen" data-screen="codex">
+      <div class="wrap codex-wrap">
+        <div class="codex-head">
+          <button class="back-btn" type="button" data-action="home">
+            <svg class="icon"><use href="#i-home"/></svg>
+            <span data-i18n="nav_back">Back home</span>
+          </button>
+          <p class="eyebrow" data-i18n="codex_eyebrow">Study file</p>
+          <h1 data-i18n="codex_title">The difference codex</h1>
+          <p data-i18n="codex_sub">The cheat sheet you wish came with every cross-border file. Search it, filter it, or print it.</p>
+        </div>
+
+        <div class="codex-controls">
+          <label class="search-box">
+            <svg class="icon"><use href="#i-search"/></svg>
+            <input id="codexSearch" type="search" data-i18n-placeholder="codex_search" placeholder="Search the codex…" autocomplete="off">
+          </label>
+          <div class="filter-chips" id="filterChips"></div>
+          <button class="btn btn-ghost" type="button" data-action="print">
+            <svg class="icon"><use href="#i-print"/></svg>
+            <span data-i18n="codex_print">Print / save</span>
+          </button>
+        </div>
+
+        <div class="codex-grid" id="codexGrid"></div>
+        <p class="codex-empty" id="codexEmpty" hidden data-i18n="codex_empty">No entries match that search. Try another word or filter.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span data-i18n="footer_note">Educational game · Based on Spain's PGC 2007 and France's PCG 2014 · Not tax or legal advice.</span>
+      <span class="footer-links">
+        <button type="button" data-action="how" data-i18n="nav_how">How to play</button>
+        <button type="button" data-action="codex" data-i18n="nav_codex">Codex</button>
+      </span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- HOW TO PLAY -->
+  <div class="modal-backdrop" id="howModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+      <button class="modal-close" type="button" data-close="how" aria-label="Close" data-i18n-aria="close">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+      <p class="eyebrow" data-i18n="how_eyebrow">Field guide</p>
+      <h2 id="howTitle" data-i18n="how_title">How to play</h2>
+      <p class="modal-sub" data-i18n="how_sub">You are the cross-border accountant. Read each file, choose the right answer, and keep your client calm.</p>
+      <div class="how-grid">
+        <div class="how-item"><span class="how-icon"><svg class="icon"><use href="#i-heart"/></svg></span><div><strong data-i18n="how_lives_t">Three lives</strong><p data-i18n="how_lives_d">A wrong answer or a timeout costs one life. Lose all three and the run ends.</p></div></div>
+        <div class="how-item"><span class="how-icon"><svg class="icon"><use href="#i-clock"/></svg></span><div><strong data-i18n="how_timer_t">Beat the clock</strong><p data-i18n="how_timer_d">You have 20 seconds per file in challenge mode. Faster answers earn a bigger time bonus.</p></div></div>
+        <div class="how-item"><span class="how-icon"><svg class="icon"><use href="#i-flame"/></svg></span><div><strong data-i18n="how_streak_t">Build the streak</strong><p data-i18n="how_streak_d">Three correct answers in a row raise your multiplier. Every four correct answers earns a power-up; every six restores a life.</p></div></div>
+        <div class="how-item"><span class="how-icon"><svg class="icon"><use href="#i-spark"/></svg></span><div><strong data-i18n="how_power_t">Use your power-ups</strong><p data-i18n="how_power_d">50/50 removes two wrong answers, the mentor hint reveals a clue, and freeze adds eight seconds.</p></div></div>
+        <div class="how-item"><span class="how-icon"><svg class="icon"><use href="#i-book"/></svg></span><div><strong data-i18n="how_practice_t">Practice without pressure</strong><p data-i18n="how_practice_d">Practice mode runs all 36 questions with no timer and no lives. The codex is always open.</p></div></div>
+        <div class="how-item"><span class="how-icon"><svg class="icon"><use href="#i-trophy"/></svg></span><div><strong data-i18n="how_rank_t">Earn your rank</strong><p data-i18n="how_rank_d">From curious intern to harmonization partner. Your best score is saved in this browser.</p></div></div>
+      </div>
+      <div class="how-keys">
+        <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><span data-i18n="how_keys_answers">Answer</span></span>
+        <span><kbd>H</kbd><span data-i18n="how_keys_hint">Hint</span></span>
+        <span><kbd>F</kbd><span data-i18n="how_keys_freeze">Freeze</span></span>
+        <span><kbd>X</kbd><span data-i18n="how_keys_fifty">50/50</span></span>
+        <span><kbd>Enter</kbd><span data-i18n="how_keys_next">Next</span></span>
+      </div>
+      <button class="btn btn-primary" type="button" data-close="how" data-i18n="how_got_it">Got it — let's play</button>
+    </div>
+  </div>
+
+  <!-- QUIT CONFIRM -->
+  <div class="modal-backdrop" id="quitModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="quitTitle">
+      <h2 id="quitTitle" data-i18n="quit_title">Leave the file?</h2>
+      <p class="modal-sub" data-i18n="quit_text">Your progress in this run will be lost.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close="quit" data-i18n="quit_stay">Keep playing</button>
+        <button class="btn btn-primary" type="button" data-action="quit-confirm" data-i18n="quit_leave">End run</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script src="content.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
