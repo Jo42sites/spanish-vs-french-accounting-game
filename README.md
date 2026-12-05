@@ -4,9 +4,11 @@ A trilingual (English / Español / Français) browser game about the real differ
 between the Spanish **PGC** (Plan General de Contabilidad) and the French **PCG**
 (Plan Comptable Général).
 
-## Play
+## Play online
 
-Open **`ledger-duel.html`** — it is a single self-contained file with no dependencies.
+**https://jo42sites.github.io/spanish-vs-french-accounting-game/**
+
+Or open **`ledger-duel.html`** locally — it is a single self-contained file with no dependencies.
 It works offline in any modern browser.
 
 For the modular source, open **`index.html`** (it loads `styles.css`, `content.js`
