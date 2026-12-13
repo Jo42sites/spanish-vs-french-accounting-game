@@ -991,16 +991,53 @@
      Codex
      ------------------------------------------------------------------------ */
 
+  function codexRuleCards(item) {
+    return '<div class="codex-rule codex-rule-es">' +
+      '<div class="rule-label"><span class="mini-flag es"></span>' + escapeHtml(t("codex_spain")) + "</div>" +
+      "<p>" + escapeHtml(item.spain[state.lang]) + "</p>" +
+    "</div>" +
+    '<div class="codex-rule codex-rule-fr">' +
+      '<div class="rule-label"><span class="mini-flag fr"></span>' + escapeHtml(t("codex_france")) + "</div>" +
+      "<p>" + escapeHtml(item.france[state.lang]) + "</p>" +
+    "</div>";
+  }
+
   function codexRulesMarkup(item) {
-    return '<div class="codex-rules">' +
-      '<div class="codex-rule codex-rule-es">' +
-        '<div class="rule-label"><span class="mini-flag es"></span>' + escapeHtml(t("codex_spain")) + "</div>" +
-        "<p>" + escapeHtml(item.spain[state.lang]) + "</p>" +
+    return '<div class="codex-rules">' + codexRuleCards(item) + "</div>";
+  }
+
+  function codexSectionMarkup(item) {
+    return '<div class="codex-section-card">' +
+      '<span class="glance-label">' + escapeHtml(t("codex_section")) + "</span>" +
+      '<strong style="--cat-color:' + CATS[item.cat].color + '">' + escapeHtml(t("cat_" + item.cat)) + "</strong>" +
+      "<p>" + escapeHtml(t("cat_desc_" + item.cat)) + "</p>" +
+    "</div>";
+  }
+
+  function codexRelatedMarkup(item) {
+    const related = CODEX
+      .filter((entry) => entry.cat === item.cat && entry.id !== item.id)
+      .slice(0, 3);
+    if (!related.length) return "";
+    return '<div class="codex-related">' +
+      '<span class="glance-label">' + escapeHtml(t("codex_related")) + "</span>" +
+      '<div class="related-links">' + related.map((entry) =>
+        '<button type="button" class="related-link" data-codex-id="' + entry.id + '">' +
+          '<span class="related-dot" style="--cat-color:' + CATS[entry.cat].color + '"></span>' +
+          escapeHtml(entry.title[state.lang]) +
+        "</button>"
+      ).join("") + "</div>" +
+    "</div>";
+  }
+
+  function codexDetailGrid(item) {
+    return '<div class="codex-card-grid">' +
+      codexRuleCards(item) +
+      '<div class="codex-why codex-why-card"><strong>' + escapeHtml(t("codex_why")) + ":</strong> " +
+        escapeHtml(item.why[state.lang]) +
       "</div>" +
-      '<div class="codex-rule codex-rule-fr">' +
-        '<div class="rule-label"><span class="mini-flag fr"></span>' + escapeHtml(t("codex_france")) + "</div>" +
-        "<p>" + escapeHtml(item.france[state.lang]) + "</p>" +
-      "</div>" +
+      codexSectionMarkup(item) +
+      codexRelatedMarkup(item) +
     "</div>";
   }
 
@@ -1084,10 +1121,7 @@
           '<span class="codex-index">' + String(selectedIndex).padStart(2, "0") + " / " + String(CODEX.length).padStart(2, "0") + "</span>" +
         "</div>" +
         "<h2>" + escapeHtml(selected.title[state.lang]) + "</h2>" +
-        codexRulesMarkup(selected) +
-        '<div class="codex-why"><strong>' + escapeHtml(t("codex_why")) + ":</strong> " +
-          escapeHtml(selected.why[state.lang]) +
-        "</div>" +
+        codexDetailGrid(selected) +
         '<div class="codex-detail-foot"><span>PGC 2007</span><span>PCG 2014</span></div>';
     } else {
       detail.innerHTML = "";
@@ -1367,7 +1401,8 @@
     });
 
     const codexFilter = $("#codexFilter");
-    if (codexFilter) {
+    if (codexFilter && !codexFilter.dataset.bound) {
+      codexFilter.dataset.bound = "1";
       codexFilter.addEventListener("change", (event) => {
         state.codexFilter = event.target.value;
         renderCodex();
@@ -1375,7 +1410,8 @@
     }
 
     const codexTopic = $("#codexTopic");
-    if (codexTopic) {
+    if (codexTopic && !codexTopic.dataset.bound) {
+      codexTopic.dataset.bound = "1";
       codexTopic.addEventListener("change", (event) => {
         state.codexSelected = event.target.value;
         renderCodex();
@@ -1383,7 +1419,8 @@
     }
 
     const codexList = $("#codexList");
-    if (codexList) {
+    if (codexList && !codexList.dataset.bound) {
+      codexList.dataset.bound = "1";
       codexList.addEventListener("click", (event) => {
         const button = event.target.closest("[data-codex-id]");
         if (!button) return;
@@ -1392,8 +1429,20 @@
       });
     }
 
+    const codexDetail = $("#codexDetail");
+    if (codexDetail && !codexDetail.dataset.bound) {
+      codexDetail.dataset.bound = "1";
+      codexDetail.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-codex-id]");
+        if (!button) return;
+        state.codexSelected = button.dataset.codexId;
+        renderCodex();
+      });
+    }
+
     const codexSearch = $("#codexSearch");
-    if (codexSearch) {
+    if (codexSearch && !codexSearch.dataset.bound) {
+      codexSearch.dataset.bound = "1";
       codexSearch.addEventListener("input", (event) => {
         state.codexQuery = event.target.value;
         renderCodex();
