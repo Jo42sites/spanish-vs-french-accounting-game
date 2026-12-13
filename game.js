@@ -131,6 +131,89 @@
     }[char]));
   }
 
+  function splitSentences(text) {
+    return String(text)
+      .split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý“"(])/u)
+      .map((part) => part.trim())
+      .filter(Boolean);
+  }
+
+  function countriesIn(text) {
+    const lower = String(text).toLowerCase();
+    return {
+      es: lower.includes("spain") || lower.includes("españa") || lower.includes("spanish") ||
+        lower.includes("espagne") || lower.includes("espagnol"),
+      fr: lower.includes("france") || lower.includes("francia") || lower.includes("french") ||
+        lower.includes("français") || lower.includes("francais")
+    };
+  }
+
+  function stripCountryLead(text) {
+    let out = String(text)
+      .replace(/^in\s+(mainland\s+)?(spain|españa)\s*,\s*/i, "")
+      .replace(/^in\s+(france|francia)\s*,\s*/i, "")
+      .replace(/^en\s+(espagne|france|españa|francia)\s*,\s*/i, "")
+      .replace(/^(mainland\s+)?(spain|españa|espagne)(?:'s|’s)?\s*[:,]?\s*/i, "")
+      .replace(/^(france|francia)(?:'s|’s)?\s*[:,]?\s*/i, "")
+      .trim();
+    if (!out) return String(text);
+    return out.charAt(0).toUpperCase() + out.slice(1);
+  }
+
+  function highlightCountries(text) {
+    return escapeHtml(text)
+      .replace(/\b(Spain|España)\b/gi, '<strong class="word-es">$1</strong>')
+      .replace(/\b(France|Francia)\b/gi, '<strong class="word-fr">$1</strong>');
+  }
+
+  function formatAnswerText(text) {
+    return escapeHtml(text)
+      .replace(/\b(Spain|España)\s*:/gi, '<span class="ans-country ans-es">$1:</span>')
+      .replace(/\b(France|Francia)\s*:/gi, '<span class="ans-country ans-fr">$1:</span>')
+      .replace(/\bES\b/g, '<span class="ans-country ans-es">ES</span>')
+      .replace(/\bFR\b/g, '<span class="ans-country ans-fr">FR</span>');
+  }
+
+  function rationaleCard(kind, label, sentences) {
+    const text = escapeHtml(sentences.map(stripCountryLead).join(" "));
+    return '<div class="rationale-card rationale-' + kind + '">' +
+      '<span class="rationale-country"><span class="mini-flag ' + kind + '"></span>' +
+      escapeHtml(label) + "</span>" +
+      '<p class="rationale-text">' + text + "</p>" +
+      "</div>";
+  }
+
+  function rationaleMarkup(text) {
+    const sentences = splitSentences(text);
+    if (!sentences.length) return "";
+
+    const es = [];
+    const fr = [];
+    const other = [];
+
+    sentences.forEach((sentence) => {
+      const found = countriesIn(sentence);
+      if (found.es && !found.fr) es.push(sentence);
+      else if (found.fr && !found.es) fr.push(sentence);
+      else other.push(sentence);
+    });
+
+    if (es.length && fr.length) {
+      const note = other.length
+        ? '<div class="rationale-note">' + other.map(highlightCountries).join(" ") + "</div>"
+        : "";
+      return '<div class="feedback-rationale has-two">' +
+        rationaleCard("es", t("codex_spain"), es) +
+        rationaleCard("fr", t("codex_france"), fr) +
+        note +
+        "</div>";
+    }
+
+    return '<div class="feedback-text">' + sentences.map((sentence) =>
+      '<span class="fa-line">' + highlightCountries(sentence) + "</span>"
+    ).join("") + "</div>";
+  }
+
   function shuffle(list) {
     for (let i = list.length - 1; i > 0; i -= 1) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -551,6 +634,7 @@
     if (!question) return;
 
     const feedback = $("#feedback");
+    const feedbackVerdict = $("#feedbackVerdict");
     const feedbackText = $("#feedbackText");
     const feedbackAnswer = $("#feedbackAnswer");
     const nextSpan = $("#nextBtn span");
@@ -559,37 +643,30 @@
       feedback.hidden = false;
       feedback.className = "feedback " + (state.wasCorrect ? "is-correct" : "is-wrong");
     }
+    if (feedbackVerdict) {
+      const key = state.wasTimeout
+        ? "feedback_timeout"
+        : state.wasCorrect
+          ? "feedback_correct"
+          : "feedback_wrong";
+      const last = state.answers[state.answers.length - 1] || {};
+      const points = Number(last.points) || 0;
+      feedbackVerdict.className = "feedback-verdict " + (state.wasCorrect ? "is-correct" : "is-wrong");
+      feedbackVerdict.innerHTML =
+        '<span class="verdict-icon">' + icon(state.wasCorrect ? "i-check" : "i-x") + "</span>" +
+        '<span class="verdict-text">' + escapeHtml(t(key)) + "</span>" +
+        (points > 0 ? '<span class="verdict-points">+' + formatNumber(points) + " pts</span>" : "");
+    }
     if (feedbackAnswer) {
       const correctAnswer = question.opts[state.lang][question.correct];
       const correctPosition = Math.max(0, state.optionOrder.indexOf(question.correct));
       const correctLetter = String.fromCharCode(65 + correctPosition);
       feedbackAnswer.innerHTML =
         '<div class="fa-answer"><span class="fa-letter">' + correctLetter + '.</span>' +
-        '<span class="fa-text">' + escapeHtml(correctAnswer) + "</span></div>";
+        '<span class="fa-text">' + formatAnswerText(correctAnswer) + "</span></div>";
     }
     if (feedbackText) {
-      const sentences = question.exp[state.lang]
-        .split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý“"(])/u)
-        .filter(Boolean);
-      const countryPrefix = /^(Spain|France|España|Francia)\b[^:]{0,40}:/;
-      let lines = sentences;
-
-      if (sentences.length && countryPrefix.test(sentences[0])) {
-        lines = [];
-        sentences.forEach((sentence) => {
-          if (countryPrefix.test(sentence)) lines.push(sentence);
-          else if (lines.length) lines[lines.length - 1] += " " + sentence;
-          else lines.push(sentence);
-        });
-      }
-
-      feedbackText.innerHTML = lines.map((part) => {
-        const match = part.match(/^([^:]{1,40}):\s*(.*)$/);
-        const line = match
-          ? "<strong>" + escapeHtml(match[1]) + ":</strong> " + escapeHtml(match[2])
-          : escapeHtml(part);
-        return '<span class="fa-line">' + line + "</span>";
-      }).join("");
+      feedbackText.innerHTML = rationaleMarkup(question.exp[state.lang]);
     }
 
     if (nextSpan) {

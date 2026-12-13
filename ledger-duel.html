@@ -450,9 +450,9 @@ html[data-lang="fr"] .hero-title { font-size: clamp(2.75rem, 6.2vw, 5.2rem); }
 }
 
 .hero-actions .btn {
-  min-height: 50px;
-  padding: 12px 22px;
-  font-size: 0.95rem;
+  min-height: 52px;
+  padding: 13px 24px;
+  font-size: 0.98rem;
 }
 
 .btn {
@@ -515,8 +515,8 @@ html[data-lang="fr"] .hero-title { font-size: clamp(2.75rem, 6.2vw, 5.2rem); }
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 10px 12px 9px;
+  gap: 4px;
+  padding: 12px 14px 10px;
   border: 1px solid var(--line-light);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.035);
@@ -534,14 +534,14 @@ html[data-lang="fr"] .hero-title { font-size: clamp(2.75rem, 6.2vw, 5.2rem); }
 .stat:nth-child(3) { --stat-accent: var(--green); }
 .stat strong {
   font-family: var(--mono);
-  font-size: 1.65rem;
+  font-size: 1.85rem;
   font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 .stat span {
   color: var(--text-faint);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1162,6 +1162,7 @@ html[data-lang="fr"] .hero-title { font-size: clamp(2.75rem, 6.2vw, 5.2rem); }
 }
 
 .answers { display: grid; gap: 10px; }
+.question-card.is-answered .card-top { display: none; }
 .question-card.is-answered .answers { display: none; }
 .question-card.is-answered .question-text { display: none; }
 .question-card.is-answered ~ .powerbar { display: none; }
@@ -1251,70 +1252,144 @@ html[data-lang="fr"] .hero-title { font-size: clamp(2.75rem, 6.2vw, 5.2rem); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.feedback-head {
+.feedback-verdict {
   display: flex;
   align-items: center;
   gap: 9px;
-  margin-bottom: 7px;
+  margin-bottom: 9px;
 }
-.feedback-icon {
-  width: 24px;
-  height: 24px;
+.verdict-icon {
+  width: 27px;
+  height: 27px;
   display: grid;
   place-items: center;
   flex: none;
   border-radius: 50%;
   background: var(--green);
   color: #fff;
-  font-size: 0.7rem;
 }
-.feedback.is-wrong .feedback-icon { background: var(--red); }
-.feedback-head strong { font-size: 0.95rem; }
-.points-pop {
+.feedback-verdict.is-wrong .verdict-icon { background: var(--red); }
+.verdict-icon .icon { width: 15px; height: 15px; stroke-width: 2.6; }
+.verdict-text {
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.feedback-verdict.is-correct .verdict-text { color: #8fe0b9; }
+.feedback-verdict.is-wrong .verdict-text { color: #ff9b9b; }
+.verdict-points {
   margin-left: auto;
   padding: 4px 9px;
   border-radius: 999px;
   background: rgba(224, 177, 93, 0.14);
   color: var(--gold-bright);
   font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 750;
+  white-space: nowrap;
 }
-.points-pop:empty { display: none; }
 
 .feedback-answer {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 .fa-answer {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 .fa-letter {
   flex: none;
   color: var(--gold-bright);
   font-family: var(--mono);
-  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
   font-weight: 800;
   line-height: 1.1;
 }
 .fa-text {
   font-family: var(--serif);
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.28;
   color: var(--text);
 }
-
-.feedback > p {
-  margin: 0 0 12px;
-  color: rgba(245, 241, 230, 0.86);
-  font-size: 1.1rem;
-  line-height: 1.55;
+.ans-country {
+  font-family: var(--sans);
+  font-size: 0.76em;
+  font-weight: 850;
+  letter-spacing: 0.01em;
 }
-.feedback > p .fa-line { display: block; }
-.feedback > p .fa-line + .fa-line { margin-top: 4px; }
-.feedback > p strong { color: var(--gold-bright); font-weight: 750; }
+.ans-es { color: #ff9d8c; }
+.ans-fr { color: #9bc3ff; }
+
+.feedback-rationale {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.rationale-card {
+  padding: 9px 11px;
+  border-left: 3px solid transparent;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+}
+.rationale-es {
+  border-left-color: var(--es-red);
+  background: linear-gradient(105deg, rgba(200, 16, 46, 0.14), rgba(255, 255, 255, 0.025));
+}
+.rationale-fr {
+  border-left-color: var(--fr-blue);
+  background: linear-gradient(105deg, rgba(36, 86, 166, 0.17), rgba(255, 255, 255, 0.025));
+}
+.rationale-country {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  color: var(--text-faint);
+  font-size: 0.63rem;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.rationale-es .rationale-country { color: #ffb3a8; }
+.rationale-fr .rationale-country { color: #a9c7ff; }
+.mini-flag {
+  width: 20px;
+  height: 13px;
+  flex: none;
+  border-radius: 3px;
+}
+.mini-flag.es { background: linear-gradient(180deg, var(--es-red) 0 30%, var(--es-yellow) 30% 70%, var(--es-red) 70%); }
+.mini-flag.fr { background: linear-gradient(90deg, var(--fr-blue) 0 33%, #fff 33% 66%, var(--fr-red) 66%); }
+.rationale-text {
+  margin: 0;
+  color: rgba(245, 241, 230, 0.9);
+  font-size: 1rem;
+  line-height: 1.48;
+}
+.rationale-note {
+  grid-column: 1 / -1;
+  padding: 6px 10px;
+  border-left: 3px solid var(--gold-deep);
+  border-radius: 7px;
+  background: rgba(224, 177, 93, 0.08);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.feedback-text {
+  margin: 0 0 10px;
+  color: rgba(245, 241, 230, 0.86);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.feedback-text .fa-line { display: block; }
+.feedback-text .fa-line + .fa-line { margin-top: 4px; }
+.word-es { color: #ff9d8c; font-weight: 750; }
+.word-fr { color: #9bc3ff; font-weight: 750; }
 
 .feedback-meta {
   display: flex;
@@ -1712,8 +1787,8 @@ html[data-lang="fr"] .hero-title { font-size: clamp(2.75rem, 6.2vw, 5.2rem); }
 .codex-head-copy { max-width: 900px; }
 .codex-quickstats { display: flex; gap: 8px; flex: none; }
 .codex-quickstats > div {
-  min-width: 88px;
-  padding: 8px 12px;
+  min-width: 100px;
+  padding: 10px 14px;
   border: 1px solid var(--line-light);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.035);
@@ -1722,14 +1797,14 @@ html[data-lang="fr"] .hero-title { font-size: clamp(2.75rem, 6.2vw, 5.2rem); }
   display: block;
   color: var(--gold-bright);
   font-family: var(--mono);
-  font-size: 1.25rem;
+  font-size: 1.45rem;
   line-height: 1;
 }
 .codex-quickstats span {
   display: block;
   margin-top: 4px;
   color: var(--text-faint);
-  font-size: 0.5rem;
+  font-size: 0.54rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1764,23 +1839,23 @@ html[data-lang="fr"] .hero-title { font-size: clamp(2.75rem, 6.2vw, 5.2rem); }
 .search-box {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   flex: 1 1 280px;
   min-width: 220px;
-  padding: 11px 18px;
+  padding: 13px 20px;
   border: 1px solid var(--line-light);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.045);
   color: var(--text-faint);
 }
-.search-box .icon { width: 18px; height: 18px; }
+.search-box .icon { width: 20px; height: 20px; }
 .search-box input {
   flex: 1;
   min-width: 0;
   border: 0;
   background: transparent;
   color: var(--text);
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   outline: none;
 }
 .search-box input::placeholder { color: var(--text-faint); }
@@ -1788,15 +1863,15 @@ html[data-lang="fr"] .hero-title { font-size: clamp(2.75rem, 6.2vw, 5.2rem); }
 .codex-select {
   appearance: none;
   -webkit-appearance: none;
-  padding: 10px 36px 10px 15px;
+  padding: 12px 40px 12px 18px;
   border: 1px solid var(--line-light);
   border-radius: 999px;
   background:
-    linear-gradient(45deg, transparent 50%, var(--text-faint) 50%) calc(100% - 18px) 50% / 5px 5px no-repeat,
-    linear-gradient(135deg, var(--text-faint) 50%, transparent 50%) calc(100% - 13px) 50% / 5px 5px no-repeat,
+    linear-gradient(45deg, transparent 50%, var(--text-faint) 50%) calc(100% - 20px) 50% / 5px 5px no-repeat,
+    linear-gradient(135deg, var(--text-faint) 50%, transparent 50%) calc(100% - 15px) 50% / 5px 5px no-repeat,
     rgba(255, 255, 255, 0.045);
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: 0.98rem;
   font-weight: 650;
   cursor: pointer;
   outline: none;
@@ -1837,7 +1912,7 @@ html[data-lang="fr"] .hero-title { font-size: clamp(2.75rem, 6.2vw, 5.2rem); }
   background: transparent;
   color: var(--text-muted);
   text-align: left;
-  font-size: clamp(0.95rem, 1.4vh, 1.08rem);
+  font-size: clamp(1rem, 1.5vh, 1.15rem);
   cursor: pointer;
   transition: 0.15s;
 }
@@ -2312,8 +2387,10 @@ kbd {
   .hero-sub { font-size: 0.92rem; line-height: 1.5; }
   .hero-actions { margin-top: 16px; }
   .hero-actions .btn { min-height: 44px; padding: 9px 14px; font-size: 0.84rem; }
-  .hero-stats { margin-top: 18px; padding-top: 12px; }
+  .hero-stats { margin-top: 14px; padding-top: 10px; }
+  .stat { padding: 8px 10px; }
   .stat strong { font-size: 1.3rem; }
+  .stat span { font-size: 0.62rem; letter-spacing: 0.08em; }
 }
 
 @media (max-width: 520px) {
@@ -2357,9 +2434,12 @@ kbd {
   .answer-letter { width: 28px; height: 28px; }
   .answer-text { font-size: 0.82rem; }
   .feedback { margin-top: 10px; padding: 12px 14px; border-radius: 12px; }
-  .feedback-head { margin-bottom: 4px; }
-  .feedback > p { margin-bottom: 8px; font-size: 1.05rem; line-height: 1.5; }
+  .feedback-verdict { margin-bottom: 7px; }
+  .verdict-text { font-size: 0.96rem; }
   .feedback-answer { margin-bottom: 8px; }
+  .feedback-rationale { margin-bottom: 8px; }
+  .rationale-text { font-size: 0.94rem; }
+  .feedback-text { margin-bottom: 8px; font-size: 1rem; }
   .fa-answer { gap: 8px; }
   .fa-letter { font-size: 1.2rem; }
   .fa-text { font-size: 1.4rem; }
@@ -2377,10 +2457,11 @@ kbd {
   .codex-head-copy > p:last-child { display: none; }
   .codex-head .back-btn { padding: 3px 6px; font-size: 0.74rem; }
   .codex-controls { margin: 6px 0; gap: 6px; }
-  .search-box { padding: 7px 12px; }
-  .search-box input { font-size: 0.8rem; }
-  .codex-select { padding: 7px 28px 7px 11px; font-size: 0.74rem; }
-  .codex-controls > .btn { min-height: 36px; padding: 8px 11px; font-size: 0.8rem; }
+  .search-box { padding: 9px 15px; }
+  .search-box .icon { width: 18px; height: 18px; }
+  .search-box input { font-size: 0.9rem; }
+  .codex-select { padding: 9px 32px 9px 13px; font-size: 0.84rem; }
+  .codex-controls > .btn { min-height: 40px; padding: 9px 13px; font-size: 0.86rem; }
   .codex-layout { gap: 8px; grid-template-columns: minmax(175px, 0.8fr) minmax(0, 1.35fr); }
   .codex-list { padding: 4px; gap: 1px; }
   .codex-list-item { font-size: 0.8rem; padding: 1px 6px; gap: 5px; }
@@ -2416,6 +2497,7 @@ kbd {
   .codex-controls .btn span { display: none; }
   .codex-controls .btn { padding: 8px 10px; }
   .codex-select { max-width: 140px; }
+  .feedback-rationale { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 520px) {
@@ -2458,10 +2540,21 @@ kbd {
   .answer-letter { width: 25px; height: 25px; }
   .answer-text { font-size: 0.78rem; }
   .feedback { padding: 10px 12px; }
-  .feedback > p { font-size: 1rem; }
+  .feedback-verdict { gap: 7px; margin-bottom: 6px; }
+  .verdict-icon { width: 22px; height: 22px; }
+  .verdict-icon .icon { width: 13px; height: 13px; }
+  .verdict-text { font-size: 0.9rem; }
+  .verdict-points { padding: 3px 7px; font-size: 0.62rem; }
+  .feedback-answer { margin-bottom: 6px; }
+  .feedback-text { margin-bottom: 6px; font-size: 0.92rem; line-height: 1.4; }
+  .feedback-rationale { gap: 6px; margin-bottom: 6px; }
+  .rationale-card { padding: 7px 9px; }
+  .rationale-country { margin-bottom: 3px; font-size: 0.56rem; }
+  .rationale-text { font-size: 0.9rem; line-height: 1.4; }
+  .rationale-note { padding: 5px 8px; font-size: 0.86rem; }
   .fa-answer { gap: 8px; }
   .fa-letter { font-size: 1.1rem; }
-  .fa-text { font-size: 1.35rem; }
+  .fa-text { font-size: 1.25rem; }
   .feedback-next { min-height: 30px; padding: 6px 10px; }
   .powerbar { margin-top: 6px; }
   .power-btn { padding: 5px 6px; }
@@ -2573,12 +2666,23 @@ kbd {
   .power-copy strong { font-size: 0.52rem; }
   .power-copy small { display: none; }
   .power-btn b { width: 15px; height: 15px; font-size: 0.5rem; }
-  .feedback { margin-top: 6px; padding: 8px 10px; border-radius: 10px; }
-  .feedback-head { margin-bottom: 3px; }
-  .feedback-head strong { font-size: 0.85rem; }
-  .feedback-answer { margin-bottom: 5px; }
-  .fa-text { font-size: 1.15rem; }
-  .feedback > p { margin-bottom: 5px; font-size: 0.95rem; line-height: 1.35; }
+  .feedback { margin-top: 6px; padding: 7px 9px; border-radius: 9px; }
+  .feedback-verdict { gap: 6px; margin-bottom: 4px; }
+  .verdict-icon { width: 19px; height: 19px; }
+  .verdict-icon .icon { width: 11px; height: 11px; }
+  .verdict-text { font-size: 0.84rem; }
+  .verdict-points { padding: 2px 6px; font-size: 0.58rem; }
+  .feedback-answer { margin-bottom: 4px; }
+  .fa-answer { gap: 6px; }
+  .fa-letter { font-size: 1.05rem; }
+  .fa-text { font-size: 1.05rem; line-height: 1.25; }
+  .feedback-rationale { gap: 5px; margin-bottom: 4px; }
+  .rationale-card { padding: 5px 7px; border-radius: 7px; }
+  .rationale-country { margin-bottom: 2px; gap: 4px; font-size: 0.5rem; }
+  .mini-flag { width: 16px; height: 11px; }
+  .rationale-text { font-size: 0.78rem; line-height: 1.34; }
+  .rationale-note { padding: 4px 7px; font-size: 0.76rem; line-height: 1.32; }
+  .feedback-text { margin-bottom: 4px; font-size: 0.82rem; line-height: 1.35; }
   .feedback-next { margin-top: 5px; min-height: 28px; padding: 5px 10px; font-size: 0.66rem; }
 }
 
@@ -2816,8 +2920,9 @@ kbd {
           <div class="answers" id="answers" role="group" aria-label="Answer choices" data-i18n-aria="answers_label"></div>
 
           <div class="feedback" id="feedback" hidden aria-live="polite">
+            <div class="feedback-verdict" id="feedbackVerdict"></div>
             <div class="feedback-answer" id="feedbackAnswer"></div>
-            <p id="feedbackText"></p>
+            <div id="feedbackText"></div>
             <button class="btn btn-primary feedback-next" type="button" id="nextBtn" data-action="next">
               <span data-i18n="feedback_next">Next file</span>
               <svg class="icon"><use href="#i-arrow"/></svg>
@@ -5137,6 +5242,89 @@ window.LEDGER_DATA = (() => {
     }[char]));
   }
 
+  function splitSentences(text) {
+    return String(text)
+      .split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý“"(])/u)
+      .map((part) => part.trim())
+      .filter(Boolean);
+  }
+
+  function countriesIn(text) {
+    const lower = String(text).toLowerCase();
+    return {
+      es: lower.includes("spain") || lower.includes("españa") || lower.includes("spanish") ||
+        lower.includes("espagne") || lower.includes("espagnol"),
+      fr: lower.includes("france") || lower.includes("francia") || lower.includes("french") ||
+        lower.includes("français") || lower.includes("francais")
+    };
+  }
+
+  function stripCountryLead(text) {
+    let out = String(text)
+      .replace(/^in\s+(mainland\s+)?(spain|españa)\s*,\s*/i, "")
+      .replace(/^in\s+(france|francia)\s*,\s*/i, "")
+      .replace(/^en\s+(espagne|france|españa|francia)\s*,\s*/i, "")
+      .replace(/^(mainland\s+)?(spain|españa|espagne)(?:'s|’s)?\s*[:,]?\s*/i, "")
+      .replace(/^(france|francia)(?:'s|’s)?\s*[:,]?\s*/i, "")
+      .trim();
+    if (!out) return String(text);
+    return out.charAt(0).toUpperCase() + out.slice(1);
+  }
+
+  function highlightCountries(text) {
+    return escapeHtml(text)
+      .replace(/\b(Spain|España)\b/gi, '<strong class="word-es">$1</strong>')
+      .replace(/\b(France|Francia)\b/gi, '<strong class="word-fr">$1</strong>');
+  }
+
+  function formatAnswerText(text) {
+    return escapeHtml(text)
+      .replace(/\b(Spain|España)\s*:/gi, '<span class="ans-country ans-es">$1:</span>')
+      .replace(/\b(France|Francia)\s*:/gi, '<span class="ans-country ans-fr">$1:</span>')
+      .replace(/\bES\b/g, '<span class="ans-country ans-es">ES</span>')
+      .replace(/\bFR\b/g, '<span class="ans-country ans-fr">FR</span>');
+  }
+
+  function rationaleCard(kind, label, sentences) {
+    const text = escapeHtml(sentences.map(stripCountryLead).join(" "));
+    return '<div class="rationale-card rationale-' + kind + '">' +
+      '<span class="rationale-country"><span class="mini-flag ' + kind + '"></span>' +
+      escapeHtml(label) + "</span>" +
+      '<p class="rationale-text">' + text + "</p>" +
+      "</div>";
+  }
+
+  function rationaleMarkup(text) {
+    const sentences = splitSentences(text);
+    if (!sentences.length) return "";
+
+    const es = [];
+    const fr = [];
+    const other = [];
+
+    sentences.forEach((sentence) => {
+      const found = countriesIn(sentence);
+      if (found.es && !found.fr) es.push(sentence);
+      else if (found.fr && !found.es) fr.push(sentence);
+      else other.push(sentence);
+    });
+
+    if (es.length && fr.length) {
+      const note = other.length
+        ? '<div class="rationale-note">' + other.map(highlightCountries).join(" ") + "</div>"
+        : "";
+      return '<div class="feedback-rationale has-two">' +
+        rationaleCard("es", t("codex_spain"), es) +
+        rationaleCard("fr", t("codex_france"), fr) +
+        note +
+        "</div>";
+    }
+
+    return '<div class="feedback-text">' + sentences.map((sentence) =>
+      '<span class="fa-line">' + highlightCountries(sentence) + "</span>"
+    ).join("") + "</div>";
+  }
+
   function shuffle(list) {
     for (let i = list.length - 1; i > 0; i -= 1) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -5557,6 +5745,7 @@ window.LEDGER_DATA = (() => {
     if (!question) return;
 
     const feedback = $("#feedback");
+    const feedbackVerdict = $("#feedbackVerdict");
     const feedbackText = $("#feedbackText");
     const feedbackAnswer = $("#feedbackAnswer");
     const nextSpan = $("#nextBtn span");
@@ -5565,37 +5754,30 @@ window.LEDGER_DATA = (() => {
       feedback.hidden = false;
       feedback.className = "feedback " + (state.wasCorrect ? "is-correct" : "is-wrong");
     }
+    if (feedbackVerdict) {
+      const key = state.wasTimeout
+        ? "feedback_timeout"
+        : state.wasCorrect
+          ? "feedback_correct"
+          : "feedback_wrong";
+      const last = state.answers[state.answers.length - 1] || {};
+      const points = Number(last.points) || 0;
+      feedbackVerdict.className = "feedback-verdict " + (state.wasCorrect ? "is-correct" : "is-wrong");
+      feedbackVerdict.innerHTML =
+        '<span class="verdict-icon">' + icon(state.wasCorrect ? "i-check" : "i-x") + "</span>" +
+        '<span class="verdict-text">' + escapeHtml(t(key)) + "</span>" +
+        (points > 0 ? '<span class="verdict-points">+' + formatNumber(points) + " pts</span>" : "");
+    }
     if (feedbackAnswer) {
       const correctAnswer = question.opts[state.lang][question.correct];
       const correctPosition = Math.max(0, state.optionOrder.indexOf(question.correct));
       const correctLetter = String.fromCharCode(65 + correctPosition);
       feedbackAnswer.innerHTML =
         '<div class="fa-answer"><span class="fa-letter">' + correctLetter + '.</span>' +
-        '<span class="fa-text">' + escapeHtml(correctAnswer) + "</span></div>";
+        '<span class="fa-text">' + formatAnswerText(correctAnswer) + "</span></div>";
     }
     if (feedbackText) {
-      const sentences = question.exp[state.lang]
-        .split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý“"(])/u)
-        .filter(Boolean);
-      const countryPrefix = /^(Spain|France|España|Francia)\b[^:]{0,40}:/;
-      let lines = sentences;
-
-      if (sentences.length && countryPrefix.test(sentences[0])) {
-        lines = [];
-        sentences.forEach((sentence) => {
-          if (countryPrefix.test(sentence)) lines.push(sentence);
-          else if (lines.length) lines[lines.length - 1] += " " + sentence;
-          else lines.push(sentence);
-        });
-      }
-
-      feedbackText.innerHTML = lines.map((part) => {
-        const match = part.match(/^([^:]{1,40}):\s*(.*)$/);
-        const line = match
-          ? "<strong>" + escapeHtml(match[1]) + ":</strong> " + escapeHtml(match[2])
-          : escapeHtml(part);
-        return '<span class="fa-line">' + line + "</span>";
-      }).join("");
+      feedbackText.innerHTML = rationaleMarkup(question.exp[state.lang]);
     }
 
     if (nextSpan) {
