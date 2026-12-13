@@ -281,6 +281,7 @@ svg { display: block; }
   align-items: center;
   gap: 10px;
   flex: none;
+  margin-left: auto;
 }
 
 .lang-switch {
@@ -345,14 +346,21 @@ svg { display: block; }
    Home — hero
    -------------------------------------------------------------------------- */
 
-.home-wrap { padding-bottom: 70px; }
+.home-wrap {
+  min-height: calc(100vh - 80px);
+  min-height: calc(100svh - 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 16px;
+}
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
   align-items: center;
-  gap: clamp(30px, 5vw, 70px);
-  padding: clamp(42px, 7vw, 88px) 0 clamp(36px, 5vw, 56px);
+  gap: clamp(26px, 4vw, 56px);
+  padding: clamp(18px, 3.5vh, 42px) 0 clamp(10px, 2vh, 24px);
 }
 
 .eyebrow {
@@ -382,11 +390,11 @@ svg { display: block; }
 }
 
 .hero-title {
-  margin: 20px 0 24px;
+  margin: 14px 0 18px;
   font-family: var(--serif);
-  font-size: clamp(3.15rem, 7vw, 6.2rem);
+  font-size: clamp(2.7rem, 5.4vw, 4.9rem);
   font-weight: 600;
-  line-height: 0.91;
+  line-height: 0.92;
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
@@ -396,19 +404,25 @@ svg { display: block; }
 }
 
 .hero-sub {
-  max-width: 57ch;
+  max-width: 55ch;
   margin: 0;
   color: var(--text-muted);
-  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
-  line-height: 1.72;
+  font-size: clamp(0.92rem, 1.1vw, 1rem);
+  line-height: 1.62;
 }
 
 .hero-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 30px;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.hero-actions .btn {
+  min-height: 42px;
+  padding: 9px 16px;
+  font-size: 0.82rem;
 }
 
 .btn {
@@ -461,23 +475,23 @@ svg { display: block; }
 .hero-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(20px, 4vw, 42px);
-  margin-top: 38px;
-  padding-top: 22px;
+  gap: clamp(20px, 3vw, 30px);
+  margin-top: 24px;
+  padding-top: 16px;
   border-top: 1px solid var(--line-light);
 }
 
 .stat { display: flex; flex-direction: column; gap: 2px; }
 .stat strong {
   font-family: var(--mono);
-  font-size: 1.45rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 .stat span {
   color: var(--text-faint);
-  font-size: 0.63rem;
+  font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -487,7 +501,7 @@ svg { display: block; }
 
 .hero-art {
   position: relative;
-  min-height: 505px;
+  min-height: 440px;
   perspective: 1200px;
   isolation: isolate;
 }
@@ -503,8 +517,8 @@ svg { display: block; }
 
 .art-card {
   position: absolute;
-  width: min(272px, 74%);
-  padding: 18px 18px 14px;
+  width: min(248px, 70%);
+  padding: 16px 16px 12px;
   border-radius: 18px;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.32), transparent 42%),
@@ -741,7 +755,7 @@ svg { display: block; }
 
 .game-wrap {
   max-width: 940px;
-  padding: 26px 0 76px;
+  padding: 16px 0 28px;
 }
 
 .game-topline {
@@ -749,7 +763,7 @@ svg { display: block; }
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .back-btn {
@@ -785,10 +799,10 @@ svg { display: block; }
 .hud {
   display: grid;
   grid-template-columns: 1.05fr 1.15fr 1.25fr 0.85fr;
-  gap: 12px;
-  padding: 14px 18px;
+  gap: 10px;
+  padding: 10px 16px;
   border: 1px solid var(--line-light);
-  border-radius: 20px;
+  border-radius: 18px;
   background: rgba(255, 255, 255, 0.045);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
 }
@@ -881,7 +895,7 @@ svg { display: block; }
 .progress-track {
   display: flex;
   gap: 4px;
-  margin: 12px 2px 18px;
+  margin: 8px 2px 14px;
 }
 .progress-seg {
   flex: 1;
@@ -897,7 +911,7 @@ svg { display: block; }
 .question-card {
   position: relative;
   overflow: hidden;
-  padding: clamp(22px, 4vw, 38px);
+  padding: clamp(20px, 3.2vw, 30px);
   border-radius: var(--radius-lg);
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.6), transparent 38%),
@@ -966,11 +980,11 @@ svg { display: block; }
 .boss-chip .icon { width: 13px; height: 13px; }
 
 .question-text {
-  margin: 0 0 24px;
+  margin: 0 0 18px;
   font-family: var(--serif);
-  font-size: clamp(1.42rem, 3vw, 2rem);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
   font-weight: 600;
-  line-height: 1.26;
+  line-height: 1.24;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -991,9 +1005,9 @@ svg { display: block; }
 .answer {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 12px;
   width: 100%;
-  padding: 13px 15px;
+  padding: 10px 13px;
   border: 1.5px solid rgba(16, 24, 39, 0.14);
   border-radius: 13px;
   background: var(--paper-bright);
@@ -1026,8 +1040,8 @@ svg { display: block; }
 }
 .answer-text {
   flex: 1;
-  font-size: 0.93rem;
-  line-height: 1.38;
+  font-size: 0.9rem;
+  line-height: 1.34;
   font-weight: 550;
 }
 .answer-mark { width: 20px; height: 20px; opacity: 0; color: var(--green); transition: opacity 0.2s; }
@@ -1056,8 +1070,8 @@ svg { display: block; }
 /* Feedback */
 
 .feedback {
-  margin-top: 22px;
-  padding: 18px 20px;
+  margin-top: 14px;
+  padding: 14px 16px;
   border: 1px solid rgba(255, 255, 255, 0.11);
   border-left: 5px solid var(--gold);
   border-radius: 16px;
@@ -1158,7 +1172,7 @@ svg { display: block; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
 .power-btn {
@@ -1206,9 +1220,9 @@ svg { display: block; }
 }
 
 .key-hint {
-  margin: 12px 0 0;
+  margin: 8px 0 0;
   color: var(--text-faint);
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   text-align: center;
 }
 
@@ -1801,11 +1815,11 @@ kbd {
    Responsive
    -------------------------------------------------------------------------- */
 
-@media (max-width: 1040px) {
+@media (max-width: 880px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
-    padding-top: 46px;
+    padding-top: 20px;
   }
   .hero-copy { max-width: 720px; }
   .hero-art { min-height: 430px; max-width: 620px; width: 100%; margin-inline: auto; }
@@ -1961,11 +1975,6 @@ kbd {
           <small data-i18n="tagline">Spain vs France · Accounting edition</small>
         </span>
       </button>
-      <nav class="topnav" aria-label="Main navigation" data-i18n-aria="main_nav">
-        <button class="nav-btn" type="button" data-action="home" data-i18n="nav_play">Play</button>
-        <button class="nav-btn" type="button" data-action="codex" data-i18n="nav_codex">Codex</button>
-        <button class="nav-btn" type="button" data-action="how" data-i18n="nav_how">How to play</button>
-      </nav>
       <div class="topbar-tools">
         <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="language_label">
           <button type="button" data-lang-btn="es" aria-pressed="false" title="Español">ES</button>
@@ -2006,6 +2015,9 @@ kbd {
                 <span data-i18n="home_codex">Open the codex</span>
                 <svg class="icon"><use href="#i-arrow"/></svg>
               </button>
+              <button class="btn btn-text" type="button" data-action="how">
+                <span data-i18n="nav_how">How to play</span>
+              </button>
             </div>
             <div class="hero-stats" aria-label="Your stats" data-i18n-aria="stats_label">
               <div class="stat"><strong id="statBest">—</strong><span data-i18n="home_best">Personal best</span></div>
@@ -2037,32 +2049,6 @@ kbd {
           </div>
         </div>
 
-        <section class="skills" aria-labelledby="skillsTitle">
-          <div class="section-head">
-            <h2 id="skillsTitle" data-i18n="home_skills_title">What you'll master</h2>
-            <p data-i18n="home_skills_sub">Six case files. The differences that actually trip people up.</p>
-          </div>
-          <div class="skill-grid">
-            <div class="skill-chip"><svg class="icon"><use href="#i-chart"/></svg><span data-i18n="skill_charts">Chart of accounts</span></div>
-            <div class="skill-chip"><svg class="icon"><use href="#i-book"/></svg><span data-i18n="skill_statements">Financial statements</span></div>
-            <div class="skill-chip"><svg class="icon"><use href="#i-shield"/></svg><span data-i18n="skill_rules">Rules &amp; provisions</span></div>
-            <div class="skill-chip"><svg class="icon"><use href="#i-globe"/></svg><span data-i18n="skill_tax">IVA vs TVA</span></div>
-            <div class="skill-chip"><svg class="icon"><use href="#i-spark"/></svg><span data-i18n="skill_vocab">Vocabulary</span></div>
-            <div class="skill-chip"><svg class="icon"><use href="#i-flame"/></svg><span data-i18n="skill_traps">Number traps</span></div>
-          </div>
-        </section>
-
-        <section class="how-strip" aria-labelledby="howStripTitle">
-          <div class="section-head">
-            <h2 id="howStripTitle" data-i18n="home_how_title">Three lives. Twelve files. One deadline at a time.</h2>
-            <p data-i18n="home_how_sub">Answer fast, keep the streak alive, and spend your power-ups wisely.</p>
-          </div>
-          <div class="how-grid home-how-grid">
-            <div class="how-card"><span class="how-num">01</span><div><strong data-i18n="home_how_1_t">Read the file</strong><p data-i18n="home_how_1_d">Each question is a cross-border case: accounts, statements, VAT, provisions or vocabulary.</p></div></div>
-            <div class="how-card"><span class="how-num">02</span><div><strong data-i18n="home_how_2_t">Keep the streak</strong><p data-i18n="home_how_2_d">Correct answers build a multiplier. Three in a row turns up the heat.</p></div></div>
-            <div class="how-card"><span class="how-num">03</span><div><strong data-i18n="home_how_3_t">Spend smart</strong><p data-i18n="home_how_3_d">Use 50/50, a mentor hint, or a timer freeze — then finish the file.</p></div></div>
-          </div>
-        </section>
       </div>
     </section>
 
@@ -2235,16 +2221,6 @@ kbd {
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span data-i18n="footer_note">Educational game · Based on Spain's PGC 2007 and France's PCG 2014 · Not tax or legal advice.</span>
-      <span class="footer-links">
-        <button type="button" data-action="how" data-i18n="nav_how">How to play</button>
-        <button type="button" data-action="codex" data-i18n="nav_codex">Codex</button>
-      </span>
-    </div>
-  </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

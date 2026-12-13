@@ -49,11 +49,6 @@
           <small data-i18n="tagline">Spain vs France · Accounting edition</small>
         </span>
       </button>
-      <nav class="topnav" aria-label="Main navigation" data-i18n-aria="main_nav">
-        <button class="nav-btn" type="button" data-action="home" data-i18n="nav_play">Play</button>
-        <button class="nav-btn" type="button" data-action="codex" data-i18n="nav_codex">Codex</button>
-        <button class="nav-btn" type="button" data-action="how" data-i18n="nav_how">How to play</button>
-      </nav>
       <div class="topbar-tools">
         <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="language_label">
           <button type="button" data-lang-btn="es" aria-pressed="false" title="Español">ES</button>
@@ -94,6 +89,9 @@
                 <span data-i18n="home_codex">Open the codex</span>
                 <svg class="icon"><use href="#i-arrow"/></svg>
               </button>
+              <button class="btn btn-text" type="button" data-action="how">
+                <span data-i18n="nav_how">How to play</span>
+              </button>
             </div>
             <div class="hero-stats" aria-label="Your stats" data-i18n-aria="stats_label">
               <div class="stat"><strong id="statBest">—</strong><span data-i18n="home_best">Personal best</span></div>
@@ -125,32 +123,6 @@
           </div>
         </div>
 
-        <section class="skills" aria-labelledby="skillsTitle">
-          <div class="section-head">
-            <h2 id="skillsTitle" data-i18n="home_skills_title">What you'll master</h2>
-            <p data-i18n="home_skills_sub">Six case files. The differences that actually trip people up.</p>
-          </div>
-          <div class="skill-grid">
-            <div class="skill-chip"><svg class="icon"><use href="#i-chart"/></svg><span data-i18n="skill_charts">Chart of accounts</span></div>
-            <div class="skill-chip"><svg class="icon"><use href="#i-book"/></svg><span data-i18n="skill_statements">Financial statements</span></div>
-            <div class="skill-chip"><svg class="icon"><use href="#i-shield"/></svg><span data-i18n="skill_rules">Rules &amp; provisions</span></div>
-            <div class="skill-chip"><svg class="icon"><use href="#i-globe"/></svg><span data-i18n="skill_tax">IVA vs TVA</span></div>
-            <div class="skill-chip"><svg class="icon"><use href="#i-spark"/></svg><span data-i18n="skill_vocab">Vocabulary</span></div>
-            <div class="skill-chip"><svg class="icon"><use href="#i-flame"/></svg><span data-i18n="skill_traps">Number traps</span></div>
-          </div>
-        </section>
-
-        <section class="how-strip" aria-labelledby="howStripTitle">
-          <div class="section-head">
-            <h2 id="howStripTitle" data-i18n="home_how_title">Three lives. Twelve files. One deadline at a time.</h2>
-            <p data-i18n="home_how_sub">Answer fast, keep the streak alive, and spend your power-ups wisely.</p>
-          </div>
-          <div class="how-grid home-how-grid">
-            <div class="how-card"><span class="how-num">01</span><div><strong data-i18n="home_how_1_t">Read the file</strong><p data-i18n="home_how_1_d">Each question is a cross-border case: accounts, statements, VAT, provisions or vocabulary.</p></div></div>
-            <div class="how-card"><span class="how-num">02</span><div><strong data-i18n="home_how_2_t">Keep the streak</strong><p data-i18n="home_how_2_d">Correct answers build a multiplier. Three in a row turns up the heat.</p></div></div>
-            <div class="how-card"><span class="how-num">03</span><div><strong data-i18n="home_how_3_t">Spend smart</strong><p data-i18n="home_how_3_d">Use 50/50, a mentor hint, or a timer freeze — then finish the file.</p></div></div>
-          </div>
-        </section>
       </div>
     </section>
 
@@ -323,16 +295,6 @@
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span data-i18n="footer_note">Educational game · Based on Spain's PGC 2007 and France's PCG 2014 · Not tax or legal advice.</span>
-      <span class="footer-links">
-        <button type="button" data-action="how" data-i18n="nav_how">How to play</button>
-        <button type="button" data-action="codex" data-i18n="nav_codex">Codex</button>
-      </span>
-    </div>
-  </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
