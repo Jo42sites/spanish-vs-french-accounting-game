@@ -991,15 +991,30 @@
      Codex
      ------------------------------------------------------------------------ */
 
-  function codexRuleCards(item) {
-    return '<div class="codex-rule codex-rule-es">' +
-      '<div class="rule-label"><span class="mini-flag es"></span>' + escapeHtml(t("codex_spain")) + "</div>" +
-      "<p>" + escapeHtml(item.spain[state.lang]) + "</p>" +
-    "</div>" +
-    '<div class="codex-rule codex-rule-fr">' +
-      '<div class="rule-label"><span class="mini-flag fr"></span>' + escapeHtml(t("codex_france")) + "</div>" +
-      "<p>" + escapeHtml(item.france[state.lang]) + "</p>" +
+  function accountCode(text) {
+    const stop = new Set(["2007", "2014", "2026"]);
+    const matches = String(text).match(/\b\d{2,5}\b(?![%])/g) || [];
+    for (const code of matches) {
+      if (!stop.has(code)) return code;
+    }
+    return "";
+  }
+
+  function ruleCard(kind, label, text) {
+    const code = accountCode(text);
+    const body = code
+      ? String(text).replace(new RegExp("^\\s*" + code + "\\s*"), "").trim() || String(text)
+      : String(text);
+    return '<div class="codex-rule codex-rule-' + kind + '">' +
+      (code ? '<span class="rule-code">' + escapeHtml(code) + "</span>" : "") +
+      '<div class="rule-label"><span class="mini-flag ' + kind + '"></span>' + escapeHtml(label) + "</div>" +
+      "<p>" + escapeHtml(body) + "</p>" +
     "</div>";
+  }
+
+  function codexRuleCards(item) {
+    return ruleCard("es", t("codex_spain"), item.spain[state.lang]) +
+      ruleCard("fr", t("codex_france"), item.france[state.lang]);
   }
 
   function codexRulesMarkup(item) {
