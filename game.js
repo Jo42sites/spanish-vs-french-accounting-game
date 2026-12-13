@@ -94,7 +94,8 @@
     optionOrder: [],
     powerups: { fifty: 1, hint: 1, freeze: 1 },
     codexFilter: "all",
-    codexQuery: ""
+    codexQuery: "",
+    codexSelected: (CODEX[0] && CODEX[0].id) || null
   };
 
   /* ------------------------------------------------------------------------
@@ -392,6 +393,7 @@
     if (questionCard) questionCard.style.setProperty("--cat-color", CATS[question.cat].color);
     if (focusChip) focusChip.textContent = question.focus;
     if (questionText) questionText.textContent = question.q[state.lang];
+    if (questionCard) questionCard.classList.toggle("is-answered", state.answered);
 
     const opts = question.opts[state.lang];
     if (!state.optionOrder || state.optionOrder.length !== opts.length) {
@@ -552,6 +554,7 @@
     const feedbackTitle = $("#feedbackTitle");
     const feedbackIcon = $("#feedbackIcon");
     const feedbackText = $("#feedbackText");
+    const feedbackAnswer = $("#feedbackAnswer");
     const pointsPop = $("#pointsPop");
     const sourceChip = $("#sourceChip");
     const mentorAvatar = $("#mentorAvatar");
@@ -570,14 +573,31 @@
           ? t("feedback_correct")
           : t("feedback_wrong");
     }
+    if (feedbackAnswer) {
+      const correctAnswer = question.opts[state.lang][question.correct];
+      const yourAnswer = state.wasTimeout
+        ? t("result_timeout")
+        : question.opts[state.lang][state.selected];
+      if (state.wasCorrect) {
+        feedbackAnswer.innerHTML =
+          '<div class="fa-row is-right"><span>' + escapeHtml(t("result_correct_answer")) + "</span><strong>" +
+          escapeHtml(correctAnswer) + "</strong></div>";
+      } else {
+        feedbackAnswer.innerHTML =
+          '<div class="fa-row is-wrong"><span>' + escapeHtml(t("result_your")) + "</span><strong>" +
+          escapeHtml(yourAnswer) + "</strong></div>" +
+          '<div class="fa-row is-right"><span>' + escapeHtml(t("result_correct_answer")) + "</span><strong>" +
+          escapeHtml(correctAnswer) + "</strong></div>";
+      }
+    }
     if (feedbackText) feedbackText.textContent = question.exp[state.lang];
     if (sourceChip) sourceChip.textContent = question.src;
 
     const lastAnswer = state.answers[state.answers.length - 1];
     if (pointsPop) {
-      pointsPop.textContent = state.wasCorrect && lastAnswer
-        ? "+" + formatNumber(lastAnswer.points)
-        : "";
+      const showPoints = state.wasCorrect && lastAnswer;
+      pointsPop.textContent = showPoints ? "+" + formatNumber(lastAnswer.points) : "";
+      pointsPop.hidden = !showPoints;
     }
 
     const mentor = question.mentor || "both";
@@ -937,19 +957,48 @@
      Codex
      ------------------------------------------------------------------------ */
 
+  function codexRulesMarkup(item) {
+    return '<div class="codex-rules">' +
+      '<div class="codex-rule">' +
+        '<div class="rule-label"><span class="mini-flag es"></span>' + escapeHtml(t("codex_spain")) + "</div>" +
+        "<p>" + escapeHtml(item.spain[state.lang]) + "</p>" +
+      "</div>" +
+      '<div class="codex-rule">' +
+        '<div class="rule-label"><span class="mini-flag fr"></span>' + escapeHtml(t("codex_france")) + "</div>" +
+        "<p>" + escapeHtml(item.france[state.lang]) + "</p>" +
+      "</div>" +
+    "</div>";
+  }
+
+  function codexCardMarkup(item) {
+    return '<article class="codex-card" style="--cat-color:' + CATS[item.cat].color + '">' +
+      '<div class="codex-card-head">' +
+        '<span class="codex-cat">' + escapeHtml(t("cat_" + item.cat)) + "</span>" +
+      "</div>" +
+      "<h2>" + escapeHtml(item.title[state.lang]) + "</h2>" +
+      codexRulesMarkup(item) +
+      '<div class="codex-why"><strong>' + escapeHtml(t("codex_why")) + ":</strong> " +
+        escapeHtml(item.why[state.lang]) +
+      "</div>" +
+    "</article>";
+  }
+
   function renderCodex() {
-    const filterChips = $("#filterChips");
-    const grid = $("#codexGrid");
+    const filter = $("#codexFilter");
+    const list = $("#codexList");
+    const detail = $("#codexDetail");
     const empty = $("#codexEmpty");
-    if (!filterChips || !grid || !empty) return;
+    const layout = $("#codexLayout");
+    const print = $("#codexPrint");
+    if (!filter || !list || !detail || !empty) return;
 
     const filters = ["all", ...CAT_LIST];
-    filterChips.innerHTML = filters.map((filter) =>
-      '<button type="button" class="filter-chip' + (state.codexFilter === filter ? " is-active" : "") +
-      '" data-filter="' + filter + '">' +
-      escapeHtml(t(filter === "all" ? "codex_all" : "cat_" + filter)) +
-      "</button>"
+    filter.innerHTML = filters.map((value) =>
+      '<option value="' + value + '">' +
+      escapeHtml(t(value === "all" ? "codex_all" : "cat_" + value)) +
+      "</option>"
     ).join("");
+    filter.value = state.codexFilter;
 
     const query = state.codexQuery.trim().toLowerCase();
     const items = CODEX.filter((item) => {
@@ -964,28 +1013,39 @@
       return haystack.includes(query);
     });
 
+    if (items.length && !items.some((item) => item.id === state.codexSelected)) {
+      state.codexSelected = items[0].id;
+    }
+
     empty.hidden = items.length > 0;
-    grid.innerHTML = items.map((item) =>
-      '<article class="codex-card" style="--cat-color:' + CATS[item.cat].color + '">' +
+    if (layout) layout.hidden = items.length === 0;
+
+    list.innerHTML = items.map((item) => {
+      const active = item.id === state.codexSelected;
+      return '<button type="button" class="codex-list-item' + (active ? " is-active" : "") +
+        '" data-codex-id="' + item.id + '" role="option" aria-selected="' + active + '">' +
+        '<span class="codex-dot" style="--cat-color:' + CATS[item.cat].color + '"></span>' +
+        '<span class="codex-list-title">' + escapeHtml(item.title[state.lang]) + "</span>" +
+      "</button>";
+    }).join("");
+
+    const selected = CODEX.find((item) => item.id === state.codexSelected) || items[0];
+    if (selected) {
+      detail.style.setProperty("--cat-color", CATS[selected.cat].color);
+      detail.innerHTML =
         '<div class="codex-card-head">' +
-          '<span class="codex-cat">' + escapeHtml(t("cat_" + item.cat)) + "</span>" +
+          '<span class="codex-cat">' + escapeHtml(t("cat_" + selected.cat)) + "</span>" +
         "</div>" +
-        "<h2>" + escapeHtml(item.title[state.lang]) + "</h2>" +
-        '<div class="codex-rules">' +
-          '<div class="codex-rule">' +
-            '<div class="rule-label"><span class="mini-flag es"></span>' + escapeHtml(t("codex_spain")) + "</div>" +
-            "<p>" + escapeHtml(item.spain[state.lang]) + "</p>" +
-          "</div>" +
-          '<div class="codex-rule">' +
-            '<div class="rule-label"><span class="mini-flag fr"></span>' + escapeHtml(t("codex_france")) + "</div>" +
-            "<p>" + escapeHtml(item.france[state.lang]) + "</p>" +
-          "</div>" +
-        "</div>" +
+        "<h2>" + escapeHtml(selected.title[state.lang]) + "</h2>" +
+        codexRulesMarkup(selected) +
         '<div class="codex-why"><strong>' + escapeHtml(t("codex_why")) + ":</strong> " +
-          escapeHtml(item.why[state.lang]) +
-        "</div>" +
-      "</article>"
-    ).join("");
+          escapeHtml(selected.why[state.lang]) +
+        "</div>";
+    } else {
+      detail.innerHTML = "";
+    }
+
+    if (print) print.innerHTML = CODEX.map(codexCardMarkup).join("");
   }
 
   /* ------------------------------------------------------------------------
@@ -1257,12 +1317,20 @@
       button.addEventListener("click", () => usePower(button.dataset.power));
     });
 
-    const filterChips = $("#filterChips");
-    if (filterChips) {
-      filterChips.addEventListener("click", (event) => {
-        const button = event.target.closest("[data-filter]");
+    const codexFilter = $("#codexFilter");
+    if (codexFilter) {
+      codexFilter.addEventListener("change", (event) => {
+        state.codexFilter = event.target.value;
+        renderCodex();
+      });
+    }
+
+    const codexList = $("#codexList");
+    if (codexList) {
+      codexList.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-codex-id]");
         if (!button) return;
-        state.codexFilter = button.dataset.filter;
+        state.codexSelected = button.dataset.codexId;
         renderCodex();
       });
     }

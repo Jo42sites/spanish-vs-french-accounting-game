@@ -183,6 +183,7 @@
               <strong id="feedbackTitle"></strong>
               <span class="points-pop" id="pointsPop"></span>
             </div>
+            <div class="feedback-answer" id="feedbackAnswer"></div>
             <p id="feedbackText"></p>
             <div class="feedback-meta">
               <span class="source-chip" id="sourceChip"></span>
@@ -283,15 +284,19 @@
             <svg class="icon"><use href="#i-search"/></svg>
             <input id="codexSearch" type="search" data-i18n-placeholder="codex_search" placeholder="Search the codex…" autocomplete="off">
           </label>
-          <div class="filter-chips" id="filterChips"></div>
+          <select class="codex-select" id="codexFilter" aria-label="Filter by category" data-i18n-aria="codex_filter_label"></select>
           <button class="btn btn-ghost" type="button" data-action="print">
             <svg class="icon"><use href="#i-print"/></svg>
             <span data-i18n="codex_print">Print / save</span>
           </button>
         </div>
 
-        <div class="codex-grid" id="codexGrid"></div>
+        <div class="codex-layout" id="codexLayout">
+          <div class="codex-list" id="codexList" role="listbox" aria-label="Codex topics" data-i18n-aria="codex_topics"></div>
+          <article class="codex-detail" id="codexDetail" aria-live="polite"></article>
+        </div>
         <p class="codex-empty" id="codexEmpty" hidden data-i18n="codex_empty">No entries match that search. Try another word or filter.</p>
+        <div class="codex-print" id="codexPrint" aria-hidden="true"></div>
       </div>
     </section>
   </main>
