@@ -102,11 +102,13 @@
 
           <div class="hero-art" aria-hidden="true">
             <div class="art-halo"></div>
+            <div class="art-watermark">430 / 411</div>
             <div class="art-card art-card-es">
               <div class="art-top"><span class="flag-pill flag-es">ES</span><span>PGC</span></div>
               <div class="art-row"><span>430</span><strong>Clientes</strong></div>
               <div class="art-row"><span>477</span><strong>IVA repercutido</strong></div>
               <div class="art-row"><span>100</span><strong>Capital social</strong></div>
+              <div class="art-row"><span>201</span><strong>Desarrollo</strong></div>
               <div class="art-foot"><span>IVA</span><b>21%</b></div>
             </div>
             <div class="art-card art-card-fr">
@@ -114,6 +116,7 @@
               <div class="art-row"><span>411</span><strong>Clients</strong></div>
               <div class="art-row"><span>44571</span><strong>TVA collectée</strong></div>
               <div class="art-row"><span>101</span><strong>Capital social</strong></div>
+              <div class="art-row"><span>120</span><strong>Bénéfice</strong></div>
               <div class="art-foot"><span>TVA</span><b>20%</b></div>
             </div>
             <div class="art-seal"><span>VS</span><small>2026</small></div>
@@ -178,10 +181,6 @@
           <div class="answers" id="answers" role="group" aria-label="Answer choices" data-i18n-aria="answers_label"></div>
 
           <div class="feedback" id="feedback" hidden aria-live="polite">
-            <div class="feedback-head">
-              <span class="feedback-icon" id="feedbackIcon" aria-hidden="true"></span>
-              <span class="points-pop" id="pointsPop"></span>
-            </div>
             <div class="feedback-answer" id="feedbackAnswer"></div>
             <p id="feedbackText"></p>
             <button class="btn btn-primary feedback-next" type="button" id="nextBtn" data-action="next">
@@ -234,8 +233,6 @@
           </div>
           <div class="new-best" id="newBest" hidden data-i18n="result_new_best">New personal best!</div>
 
-          <div class="stamps" id="stamps"></div>
-
           <div class="review" id="reviewSection">
             <h2 data-i18n="result_review">Review the file</h2>
             <div id="reviewList"></div>
@@ -280,6 +277,7 @@
             <input id="codexSearch" type="search" data-i18n-placeholder="codex_search" placeholder="Search the codex…" autocomplete="off">
           </label>
           <select class="codex-select" id="codexFilter" aria-label="Filter by category" data-i18n-aria="codex_filter_label"></select>
+          <select class="codex-select codex-topic-select" id="codexTopic" aria-label="Select topic" data-i18n-aria="codex_topic_label"></select>
           <button class="btn btn-ghost" type="button" data-action="print">
             <svg class="icon"><use href="#i-print"/></svg>
             <span data-i18n="codex_print">Print / save</span>

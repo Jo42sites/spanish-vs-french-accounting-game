@@ -551,29 +551,23 @@
     if (!question) return;
 
     const feedback = $("#feedback");
-    const feedbackIcon = $("#feedbackIcon");
     const feedbackText = $("#feedbackText");
     const feedbackAnswer = $("#feedbackAnswer");
-    const pointsPop = $("#pointsPop");
     const nextSpan = $("#nextBtn span");
 
     if (feedback) {
       feedback.hidden = false;
       feedback.className = "feedback " + (state.wasCorrect ? "is-correct" : "is-wrong");
     }
-    if (feedbackIcon) feedbackIcon.textContent = state.wasCorrect ? "✓" : "!";
     if (feedbackAnswer) {
       const correctAnswer = question.opts[state.lang][question.correct];
-      feedbackAnswer.innerHTML = '<div class="fa-answer">' + escapeHtml(correctAnswer) + "</div>";
+      const correctPosition = Math.max(0, state.optionOrder.indexOf(question.correct));
+      const correctLetter = String.fromCharCode(65 + correctPosition);
+      feedbackAnswer.innerHTML =
+        '<div class="fa-answer"><span class="fa-letter">' + correctLetter + "</span>" +
+        '<span class="fa-text">' + escapeHtml(correctAnswer) + "</span></div>";
     }
     if (feedbackText) feedbackText.textContent = question.exp[state.lang];
-
-    const lastAnswer = state.answers[state.answers.length - 1];
-    if (pointsPop) {
-      const showPoints = state.wasCorrect && lastAnswer;
-      pointsPop.textContent = showPoints ? "+" + formatNumber(lastAnswer.points) : "";
-      pointsPop.hidden = !showPoints;
-    }
 
     if (nextSpan) {
       const isLast = state.index >= state.questions.length - 1;
@@ -688,6 +682,7 @@
       index: state.index,
       qid: question.id,
       selected: timedOut ? null : realIndex,
+      optionOrder: state.optionOrder.slice(),
       correct,
       timeout: timedOut,
       points
@@ -827,27 +822,6 @@
     if (rankNumber) rankNumber.textContent = String(rankIndex + 1).padStart(2, "0");
     if (newBest) newBest.hidden = !state.isNewBest;
 
-    const correctIds = new Set(
-      state.answers.filter((answer) => answer.correct).map((answer) => answer.qid)
-    );
-
-    const stamps = CAT_LIST.map((cat) => {
-      const questions = state.questions.filter((question) => question.cat === cat);
-      const correct = questions.filter((question) => correctIds.has(question.id)).length;
-      return { cat, correct, total: questions.length };
-    });
-
-    const stampsContainer = $("#stamps");
-    if (stampsContainer) {
-      stampsContainer.innerHTML = stamps.map((stamp) => {
-        const perfect = stamp.total > 0 && stamp.correct === stamp.total;
-        return '<div class="stamp' + (perfect ? " is-perfect" : "") + '">' +
-          "<span>" + escapeHtml(t("cat_" + stamp.cat)) + "</span>" +
-          "<b>" + stamp.correct + "/" + stamp.total + "</b>" +
-          "</div>";
-      }).join("");
-    }
-
     const wrong = state.answers.filter((answer) => !answer.correct);
     const reviewList = $("#reviewList");
     if (reviewList) {
@@ -857,19 +831,16 @@
         reviewList.innerHTML = wrong.map((answer) => {
           const question = QUESTIONS.find((item) => item.id === answer.qid);
           if (!question) return "";
-          const yourAnswer = answer.timeout || answer.selected == null
-            ? t("result_timeout")
-            : question.opts[state.lang][answer.selected];
           const correctAnswer = question.opts[state.lang][question.correct];
+          const order = Array.isArray(answer.optionOrder) ? answer.optionOrder : [];
+          const correctPosition = order.indexOf(question.correct);
+          const letter = String.fromCharCode(65 + Math.max(0, correctPosition));
 
-          return '<details class="review-item">' +
-            "<summary>" + escapeHtml(question.q[state.lang]) + "</summary>" +
-            '<div class="review-body">' +
-              '<div class="review-line is-wrong"><span>' + escapeHtml(t("result_your")) + "</span><span>" + escapeHtml(yourAnswer) + "</span></div>" +
-              '<div class="review-line is-right"><span>' + escapeHtml(t("result_correct_answer")) + "</span><span>" + escapeHtml(correctAnswer) + "</span></div>" +
-              '<p class="review-exp">' + escapeHtml(question.exp[state.lang]) + "</p>" +
-            "</div>" +
-          "</details>";
+          return '<div class="review-item">' +
+            '<div class="review-answer"><span class="review-letter">' + letter + "</span>" +
+            '<span class="review-text">' + escapeHtml(correctAnswer) + "</span></div>" +
+            '<p class="review-exp">' + escapeHtml(question.exp[state.lang]) + "</p>" +
+          "</div>";
         }).join("");
       }
     }
@@ -948,6 +919,7 @@
 
   function renderCodex() {
     const filter = $("#codexFilter");
+    const topic = $("#codexTopic");
     const list = $("#codexList");
     const detail = $("#codexDetail");
     const empty = $("#codexEmpty");
@@ -983,10 +955,19 @@
     empty.hidden = items.length > 0;
     if (layout) layout.hidden = items.length === 0;
 
+    if (topic) {
+      topic.innerHTML = items.map((item) =>
+        '<option value="' + item.id + '">' + escapeHtml(item.title[state.lang]) + "</option>"
+      ).join("");
+      if (state.codexSelected) topic.value = state.codexSelected;
+    }
+
     list.innerHTML = items.map((item) => {
       const active = item.id === state.codexSelected;
+      const index = CODEX.indexOf(item) + 1;
       return '<button type="button" class="codex-list-item' + (active ? " is-active" : "") +
         '" data-codex-id="' + item.id + '" role="option" aria-selected="' + active + '">' +
+        '<span class="codex-list-index">' + String(index).padStart(2, "0") + "</span>" +
         '<span class="codex-dot" style="--cat-color:' + CATS[item.cat].color + '"></span>' +
         '<span class="codex-list-title">' + escapeHtml(item.title[state.lang]) + "</span>" +
       "</button>";
@@ -994,18 +975,23 @@
 
     const selected = CODEX.find((item) => item.id === state.codexSelected) || items[0];
     if (selected) {
+      const selectedIndex = CODEX.indexOf(selected) + 1;
       detail.style.setProperty("--cat-color", CATS[selected.cat].color);
+      detail.dataset.index = String(selectedIndex).padStart(2, "0");
       detail.innerHTML =
-        '<div class="codex-card-head">' +
+        '<div class="codex-detail-top">' +
           '<span class="codex-cat">' + escapeHtml(t("cat_" + selected.cat)) + "</span>" +
+          '<span class="codex-index">' + String(selectedIndex).padStart(2, "0") + " / " + String(CODEX.length).padStart(2, "0") + "</span>" +
         "</div>" +
         "<h2>" + escapeHtml(selected.title[state.lang]) + "</h2>" +
         codexRulesMarkup(selected) +
         '<div class="codex-why"><strong>' + escapeHtml(t("codex_why")) + ":</strong> " +
           escapeHtml(selected.why[state.lang]) +
-        "</div>";
+        "</div>" +
+        '<div class="codex-detail-foot"><span>PGC 2007</span><span>PCG 2014</span></div>';
     } else {
       detail.innerHTML = "";
+      detail.dataset.index = "";
     }
 
     if (print) print.innerHTML = CODEX.map(codexCardMarkup).join("");
@@ -1284,6 +1270,14 @@
     if (codexFilter) {
       codexFilter.addEventListener("change", (event) => {
         state.codexFilter = event.target.value;
+        renderCodex();
+      });
+    }
+
+    const codexTopic = $("#codexTopic");
+    if (codexTopic) {
+      codexTopic.addEventListener("change", (event) => {
+        state.codexSelected = event.target.value;
         renderCodex();
       });
     }
