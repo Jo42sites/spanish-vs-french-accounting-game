@@ -551,14 +551,10 @@
     if (!question) return;
 
     const feedback = $("#feedback");
-    const feedbackTitle = $("#feedbackTitle");
     const feedbackIcon = $("#feedbackIcon");
     const feedbackText = $("#feedbackText");
     const feedbackAnswer = $("#feedbackAnswer");
     const pointsPop = $("#pointsPop");
-    const sourceChip = $("#sourceChip");
-    const mentorAvatar = $("#mentorAvatar");
-    const mentorText = $("#mentorText");
     const nextSpan = $("#nextBtn span");
 
     if (feedback) {
@@ -566,50 +562,17 @@
       feedback.className = "feedback " + (state.wasCorrect ? "is-correct" : "is-wrong");
     }
     if (feedbackIcon) feedbackIcon.textContent = state.wasCorrect ? "✓" : "!";
-    if (feedbackTitle) {
-      feedbackTitle.textContent = state.wasTimeout
-        ? t("feedback_timeout")
-        : state.wasCorrect
-          ? t("feedback_correct")
-          : t("feedback_wrong");
-    }
     if (feedbackAnswer) {
       const correctAnswer = question.opts[state.lang][question.correct];
-      const yourAnswer = state.wasTimeout
-        ? t("result_timeout")
-        : question.opts[state.lang][state.selected];
-      if (state.wasCorrect) {
-        feedbackAnswer.innerHTML =
-          '<div class="fa-row is-right"><span>' + escapeHtml(t("result_correct_answer")) + "</span><strong>" +
-          escapeHtml(correctAnswer) + "</strong></div>";
-      } else {
-        feedbackAnswer.innerHTML =
-          '<div class="fa-row is-wrong"><span>' + escapeHtml(t("result_your")) + "</span><strong>" +
-          escapeHtml(yourAnswer) + "</strong></div>" +
-          '<div class="fa-row is-right"><span>' + escapeHtml(t("result_correct_answer")) + "</span><strong>" +
-          escapeHtml(correctAnswer) + "</strong></div>";
-      }
+      feedbackAnswer.innerHTML = '<div class="fa-answer">' + escapeHtml(correctAnswer) + "</div>";
     }
     if (feedbackText) feedbackText.textContent = question.exp[state.lang];
-    if (sourceChip) sourceChip.textContent = question.src;
 
     const lastAnswer = state.answers[state.answers.length - 1];
     if (pointsPop) {
       const showPoints = state.wasCorrect && lastAnswer;
       pointsPop.textContent = showPoints ? "+" + formatNumber(lastAnswer.points) : "";
       pointsPop.hidden = !showPoints;
-    }
-
-    const mentor = question.mentor || "both";
-    if (mentorAvatar) {
-      mentorAvatar.textContent = mentor === "lucia" ? "ES" : mentor === "etienne" ? "FR" : "ES·FR";
-    }
-    if (mentorText) {
-      mentorText.textContent = mentor === "lucia"
-        ? t("mentor_lucia")
-        : mentor === "etienne"
-          ? t("mentor_etienne")
-          : t("mentor_both");
     }
 
     if (nextSpan) {

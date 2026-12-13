@@ -992,7 +992,8 @@ svg { display: block; }
 
 .answers { display: grid; gap: 10px; }
 .question-card.is-answered .answers { display: none; }
-.question-card.is-answered .question-text { margin-bottom: 12px; }
+.question-card.is-answered .question-text { display: none; }
+.question-card.is-answered ~ .powerbar { display: none; }
 
 .answer {
   display: flex;
@@ -1111,35 +1112,21 @@ svg { display: block; }
 .points-pop:empty { display: none; }
 
 .feedback-answer {
-  display: grid;
-  gap: 4px;
   margin: 0 0 10px;
 }
-.fa-row {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 0.78rem;
-  line-height: 1.35;
+.fa-answer {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
 }
-.fa-row span {
-  flex: none;
-  min-width: 52px;
-  color: var(--text-faint);
-  font-size: 0.55rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.fa-row strong { font-weight: 650; color: var(--text); }
-.fa-row.is-wrong strong { color: #ffb3b3; }
-.fa-row.is-right strong { color: #9be0bd; }
 
 .feedback > p {
   margin: 0 0 12px;
-  color: rgba(245, 241, 230, 0.78);
-  font-size: 0.83rem;
-  line-height: 1.65;
+  color: rgba(245, 241, 230, 0.86);
+  font-size: 1.1rem;
+  line-height: 1.55;
 }
 
 .feedback-meta {
@@ -2018,12 +2005,11 @@ kbd {
   .answer { padding: 8px 11px; }
   .answer-letter { width: 28px; height: 28px; }
   .answer-text { font-size: 0.82rem; }
-  .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 12px; }
+  .feedback { margin-top: 10px; padding: 12px 14px; border-radius: 12px; }
   .feedback-head { margin-bottom: 4px; }
-  .feedback-head strong { font-size: 0.82rem; }
-  .feedback > p { margin-bottom: 8px; font-size: 0.72rem; line-height: 1.45; }
-  .feedback-answer { margin-bottom: 8px; gap: 3px; }
-  .fa-row { font-size: 0.72rem; }
+  .feedback > p { margin-bottom: 8px; font-size: 1.05rem; line-height: 1.5; }
+  .feedback-answer { margin-bottom: 8px; }
+  .fa-answer { font-size: 1.4rem; }
   .feedback-meta { display: none; }
   .feedback-next { margin-top: 8px; min-height: 34px; padding: 7px 12px; font-size: 0.72rem; }
   .powerbar { margin-top: 8px; }
@@ -2069,19 +2055,20 @@ kbd {
 }
 
 @media (max-height: 600px) {
-  .game-wrap { padding: 4px 0 6px; }
+  .game-wrap { padding: 4px 0 4px; }
   .game-topline { margin-bottom: 4px; }
   .hud { padding: 4px 8px; }
   .progress-track { margin: 4px 2px 8px; }
-  .question-card { padding: 12px 14px; }
+  .question-card { padding: 11px 14px; }
   .card-top { margin-bottom: 8px; }
   .question-text { font-size: 1.05rem; margin-bottom: 10px; }
   .answers { gap: 5px; }
   .answer { padding: 6px 9px; }
   .answer-letter { width: 25px; height: 25px; }
   .answer-text { font-size: 0.78rem; }
-  .feedback { padding: 8px 10px; }
-  .feedback > p { font-size: 0.68rem; }
+  .feedback { padding: 10px 12px; }
+  .feedback > p { font-size: 1rem; }
+  .fa-answer { font-size: 1.35rem; }
   .feedback-next { min-height: 30px; padding: 6px 10px; }
   .powerbar { margin-top: 6px; }
   .power-btn { padding: 5px 6px; }
