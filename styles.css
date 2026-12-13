@@ -2419,6 +2419,8 @@ kbd {
   .codex-list { display: none; }
   .codex-layout { grid-template-columns: minmax(0, 1fr); }
   .codex-topic-select { display: block; flex: 1 1 210px; max-width: none; }
+  .codex-controls [data-action="print"] { padding: 7px 10px; }
+  .codex-controls [data-action="print"] span { display: none; }
   .codex-detail { padding: 10px 14px; }
   .codex-detail h2 { font-size: 1.9rem; }
   .codex-detail .codex-rules { gap: 10px; margin-top: 8px; }
@@ -2497,7 +2499,15 @@ kbd {
   .hero { padding: 0; }
   .home-wrap { padding-bottom: 0; }
   .codex-detail-foot { display: none; }
-  .codex-detail-top { display: none; }
+  .codex-detail-top {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    display: flex;
+    margin: 0;
+    gap: 8px;
+  }
+  .codex-detail h2 { padding-right: 168px; }
 }
 
 @media (max-height: 520px) and (max-width: 880px) {
