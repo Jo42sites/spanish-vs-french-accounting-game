@@ -992,21 +992,40 @@
      ------------------------------------------------------------------------ */
 
   function accountCode(text) {
+    const cleaned = String(text)
+      .replace(/art\.\s*L?\d+(?:-\d+)?/gi, " ")
+      .replace(/\b\d+(?:[.,]\d+)?\s*%/g, " ")
+      .replace(/\b\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?\b/g, " ");
     const stop = new Set(["2007", "2014", "2026"]);
-    const matches = String(text).match(/\b\d{2,5}\b(?![%])/g) || [];
+    const matches = cleaned.match(/\b\d{2,5}\b/g) || [];
     for (const code of matches) {
-      if (!stop.has(code)) return code;
+      if (stop.has(code)) continue;
+      const value = Number(code);
+      if (code.length === 4 && value >= 1900 && value <= 2099) continue;
+      return code;
     }
     return "";
   }
 
-  function ruleCard(kind, label, text) {
+  function cardAnchor(text) {
     const code = accountCode(text);
-    const body = code
-      ? String(text).replace(new RegExp("^\\s*" + code + "\\s*"), "").trim() || String(text)
-      : String(text);
+    if (code) return { value: code, kind: "code" };
+    const ratio = String(text).match(/\b\d+(?:[.,]\d+)?\s*\/\s*\d+(?:[.,]\d+)?\b/);
+    if (ratio) return { value: ratio[0].replace(/\s+/g, ""), kind: "ratio" };
+    const percent = String(text).match(/\b\d+(?:[.,]\d+)?\s*%/);
+    if (percent) return { value: percent[0].replace(/\s+/g, ""), kind: "percent" };
+    return { value: "", kind: "" };
+  }
+
+  function ruleCard(kind, label, text) {
+    const anchor = cardAnchor(text);
+    let body = String(text);
+    if (anchor.kind === "code") {
+      body = body.replace(new RegExp("^\\s*" + anchor.value + "\\s*[=:–\\-)]?\\s*"), "").trim() || String(text);
+      body = body.charAt(0).toUpperCase() + body.slice(1);
+    }
     return '<div class="codex-rule codex-rule-' + kind + '">' +
-      (code ? '<span class="rule-code">' + escapeHtml(code) + "</span>" : "") +
+      (anchor.value ? '<span class="rule-code">' + escapeHtml(anchor.value) + "</span>" : "") +
       '<div class="rule-label"><span class="mini-flag ' + kind + '"></span>' + escapeHtml(label) + "</div>" +
       "<p>" + escapeHtml(body) + "</p>" +
     "</div>";
