@@ -564,10 +564,21 @@
       const correctPosition = Math.max(0, state.optionOrder.indexOf(question.correct));
       const correctLetter = String.fromCharCode(65 + correctPosition);
       feedbackAnswer.innerHTML =
-        '<div class="fa-answer"><span class="fa-letter">' + correctLetter + "</span>" +
+        '<div class="fa-answer"><span class="fa-letter">' + correctLetter + '.</span>' +
         '<span class="fa-text">' + escapeHtml(correctAnswer) + "</span></div>";
     }
-    if (feedbackText) feedbackText.textContent = question.exp[state.lang];
+    if (feedbackText) {
+      const parts = question.exp[state.lang]
+        .split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý“"(])/u)
+        .filter(Boolean);
+      feedbackText.innerHTML = parts.map((part) => {
+        const match = part.match(/^([^:]{1,24}):\s*(.*)$/);
+        const line = match
+          ? "<strong>" + escapeHtml(match[1]) + ":</strong> " + escapeHtml(match[2])
+          : escapeHtml(part);
+        return '<span class="fa-line">' + line + "</span>";
+      }).join("");
+    }
 
     if (nextSpan) {
       const isLast = state.index >= state.questions.length - 1;

@@ -1175,22 +1175,16 @@ html[data-lang="fr"] .hero-title { font-size: clamp(2.75rem, 6.2vw, 5.8rem); }
 }
 .fa-answer {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: baseline;
+  gap: 10px;
 }
 .fa-letter {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
   flex: none;
-  border-radius: 9px;
-  background: var(--gold);
-  color: var(--ink);
+  color: var(--gold-bright);
   font-family: var(--mono);
-  font-size: 1.05rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.1;
 }
 .fa-text {
   font-family: var(--serif);
@@ -1206,6 +1200,9 @@ html[data-lang="fr"] .hero-title { font-size: clamp(2.75rem, 6.2vw, 5.8rem); }
   font-size: 1.1rem;
   line-height: 1.55;
 }
+.feedback > p .fa-line { display: block; }
+.feedback > p .fa-line + .fa-line { margin-top: 4px; }
+.feedback > p strong { color: var(--gold-bright); font-weight: 750; }
 
 .feedback-meta {
   display: flex;
@@ -2225,8 +2222,8 @@ kbd {
   .feedback-head { margin-bottom: 4px; }
   .feedback > p { margin-bottom: 8px; font-size: 1.05rem; line-height: 1.5; }
   .feedback-answer { margin-bottom: 8px; }
-  .fa-answer { gap: 10px; }
-  .fa-letter { width: 32px; height: 32px; font-size: 0.95rem; }
+  .fa-answer { gap: 8px; }
+  .fa-letter { font-size: 1.2rem; }
   .fa-text { font-size: 1.4rem; }
   .feedback-meta { display: none; }
   .feedback-next { margin-top: 8px; min-height: 34px; padding: 7px 12px; font-size: 0.72rem; }
@@ -2322,7 +2319,7 @@ kbd {
   .feedback { padding: 10px 12px; }
   .feedback > p { font-size: 1rem; }
   .fa-answer { gap: 8px; }
-  .fa-letter { width: 28px; height: 28px; font-size: 0.85rem; }
+  .fa-letter { font-size: 1.1rem; }
   .fa-text { font-size: 1.35rem; }
   .feedback-next { min-height: 30px; padding: 6px 10px; }
   .powerbar { margin-top: 6px; }
