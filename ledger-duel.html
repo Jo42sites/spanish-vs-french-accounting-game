@@ -2808,8 +2808,8 @@ kbd {
 }
 .codex-card-grid .codex-rule .rule-label {
   margin-bottom: 5px;
-  color: rgba(16, 24, 39, 0.5);
-  font-size: 0.64rem;
+  color: rgba(16, 24, 39, 0.62);
+  font-size: 0.68rem;
 }
 .rule-code {
   display: block;
@@ -2826,15 +2826,17 @@ kbd {
 .codex-card-grid .codex-rule .mini-flag { width: 24px; height: 15px; }
 .codex-card-grid .codex-rule p {
   margin: 0;
-  color: rgba(16, 24, 39, 0.8);
-  font-size: 0.82rem;
-  line-height: 1.4;
+  color: rgba(16, 24, 39, 0.9);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.42;
 }
 .codex-card-grid .codex-why-card {
   border-left: 3px solid var(--gold-deep);
   background: rgba(224, 177, 93, 0.16);
-  color: rgba(16, 24, 39, 0.78);
-  font-size: 0.86rem;
+  color: rgba(16, 24, 39, 0.86);
+  font-size: 0.96rem;
+  font-weight: 500;
   line-height: 1.42;
 }
 .codex-card-grid .codex-why-card strong { color: var(--gold-deep); }
@@ -2901,11 +2903,11 @@ kbd {
   }
   .codex-card-grid .codex-why-card { grid-column: 1 / -1; }
   .codex-card-grid .codex-rule,
-  .codex-card-grid .codex-why-card { padding: 9px 11px; }
-  .codex-card-grid .codex-rule p { font-size: 0.9rem; line-height: 1.45; }
-  .codex-card-grid .codex-why-card { font-size: 0.88rem; line-height: 1.4; }
-  .codex-card-grid .codex-rule .rule-label { font-size: 0.68rem; }
-  .rule-code { font-size: clamp(2rem, 2.8vw, 2.8rem); }
+  .codex-card-grid .codex-why-card { padding: 10px 12px; }
+  .codex-card-grid .codex-rule p { font-size: 0.96rem; line-height: 1.45; }
+  .codex-card-grid .codex-why-card { font-size: 0.94rem; line-height: 1.38; }
+  .codex-card-grid .codex-rule .rule-label { font-size: 0.72rem; }
+  .rule-code { font-size: clamp(2rem, 2.8vw, 2.6rem); }
   .codex-card-grid .codex-related { padding: 8px 10px; }
   .related-link { font-size: 0.82rem; padding: 4px 7px; }
 }
@@ -2913,6 +2915,13 @@ kbd {
 @media (max-height: 640px) {
   .codex-card-grid { grid-template-rows: minmax(0, 1fr) auto; }
   .codex-card-grid .codex-related { display: flex; }
+}
+
+@media (min-height: 521px) and (max-height: 640px) {
+  .codex-card-grid .codex-rule p { font-size: 0.9rem; line-height: 1.4; }
+  .codex-card-grid .codex-why-card { font-size: 0.9rem; line-height: 1.4; }
+  .codex-card-grid .codex-rule .rule-label { font-size: 0.64rem; }
+  .rule-code { font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
 }
 
 @media (max-height: 520px) {
@@ -2932,9 +2941,9 @@ kbd {
   .codex-card-grid { gap: 7px; margin-top: 6px; }
   .codex-card-grid .codex-rule,
   .codex-card-grid .codex-why-card { padding: 7px 9px; }
-  .codex-card-grid .codex-rule .rule-label { margin-bottom: 3px; font-size: 0.56rem; }
-  .codex-card-grid .codex-rule p { font-size: 0.84rem; line-height: 1.38; }
-  .codex-card-grid .codex-why-card { font-size: 0.86rem; line-height: 1.38; }
+  .codex-card-grid .codex-rule .rule-label { margin-bottom: 3px; font-size: 0.68rem; }
+  .codex-card-grid .codex-rule p { font-size: 0.96rem; line-height: 1.4; }
+  .codex-card-grid .codex-why-card { font-size: 0.96rem; line-height: 1.4; }
   .codex-card-grid .codex-rule::after { font-size: clamp(3.5rem, 12vh, 6rem); }
 }
 
