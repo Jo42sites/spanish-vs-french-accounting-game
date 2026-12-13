@@ -67,6 +67,10 @@
     <!-- HOME -->
     <section class="screen is-active" data-screen="home">
       <div class="wrap home-wrap">
+        <div class="home-visual" aria-hidden="true">
+          <span class="ghost-num ghost-num-es">430</span>
+          <span class="ghost-num ghost-num-fr">411</span>
+        </div>
         <div class="hero">
           <div class="hero-copy">
             <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="home_eyebrow">Cross-border accounting challenge</span></p>
@@ -262,13 +266,20 @@
     <section class="screen" data-screen="codex">
       <div class="wrap codex-wrap">
         <div class="codex-head">
-          <button class="back-btn" type="button" data-action="home">
-            <svg class="icon"><use href="#i-home"/></svg>
-            <span data-i18n="nav_back">Back home</span>
-          </button>
-          <p class="eyebrow" data-i18n="codex_eyebrow">Study file</p>
-          <h1 data-i18n="codex_title">The difference codex</h1>
-          <p data-i18n="codex_sub">The cheat sheet you wish came with every cross-border file. Search it, filter it, or print it.</p>
+          <div class="codex-head-copy">
+            <button class="back-btn" type="button" data-action="home">
+              <svg class="icon"><use href="#i-home"/></svg>
+              <span data-i18n="nav_back">Back home</span>
+            </button>
+            <p class="eyebrow" data-i18n="codex_eyebrow">Study file</p>
+            <h1 data-i18n="codex_title">The difference codex</h1>
+            <p data-i18n="codex_sub">The cheat sheet you wish came with every cross-border file. Search it, filter it, or print it.</p>
+          </div>
+          <div class="codex-quickstats" aria-hidden="true">
+            <div><b>18</b><span data-i18n="codex_topics">Codex topics</span></div>
+            <div><b>2</b><span>PGC · PCG</span></div>
+            <div><b>3</b><span>EN · ES · FR</span></div>
+          </div>
         </div>
 
         <div class="codex-controls">

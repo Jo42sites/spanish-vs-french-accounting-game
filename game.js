@@ -893,11 +893,11 @@
 
   function codexRulesMarkup(item) {
     return '<div class="codex-rules">' +
-      '<div class="codex-rule">' +
+      '<div class="codex-rule codex-rule-es">' +
         '<div class="rule-label"><span class="mini-flag es"></span>' + escapeHtml(t("codex_spain")) + "</div>" +
         "<p>" + escapeHtml(item.spain[state.lang]) + "</p>" +
       "</div>" +
-      '<div class="codex-rule">' +
+      '<div class="codex-rule codex-rule-fr">' +
         '<div class="rule-label"><span class="mini-flag fr"></span>' + escapeHtml(t("codex_france")) + "</div>" +
         "<p>" + escapeHtml(item.france[state.lang]) + "</p>" +
       "</div>" +
@@ -966,7 +966,7 @@
       const active = item.id === state.codexSelected;
       const index = CODEX.indexOf(item) + 1;
       return '<button type="button" class="codex-list-item' + (active ? " is-active" : "") +
-        '" data-codex-id="' + item.id + '" role="option" aria-selected="' + active + '">' +
+        '" data-codex-id="' + item.id + '" style="--cat-color:' + CATS[item.cat].color + '" role="option" aria-selected="' + active + '">' +
         '<span class="codex-list-index">' + String(index).padStart(2, "0") + "</span>" +
         '<span class="codex-dot" style="--cat-color:' + CATS[item.cat].color + '"></span>' +
         '<span class="codex-list-title">' + escapeHtml(item.title[state.lang]) + "</span>" +
