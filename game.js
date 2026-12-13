@@ -1051,7 +1051,7 @@
   function codexRelatedMarkup(item) {
     const related = CODEX
       .filter((entry) => entry.cat === item.cat && entry.id !== item.id)
-      .slice(0, 3);
+      .slice(0, 2);
     if (!related.length) return "";
     return '<div class="codex-related">' +
       '<span class="glance-label">' + escapeHtml(t("codex_related")) + "</span>" +
@@ -1070,7 +1070,6 @@
       '<div class="codex-why codex-why-card"><strong>' + escapeHtml(t("codex_why")) + ":</strong> " +
         escapeHtml(item.why[state.lang]) +
       "</div>" +
-      codexSectionMarkup(item) +
       codexRelatedMarkup(item) +
     "</div>";
   }

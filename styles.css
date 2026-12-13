@@ -2690,12 +2690,17 @@ kbd {
   border-radius: 28px;
   box-shadow: var(--shadow-lg);
   color: var(--ink);
-  padding: 18px 22px 16px;
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+  padding: 14px 18px 12px;
 }
 .codex-wrap .back-btn { color: rgba(16, 24, 39, 0.55); }
 .codex-wrap .back-btn:hover { color: var(--ink); background: rgba(16, 24, 39, 0.06); }
 .codex-wrap .eyebrow { color: var(--gold-deep); }
-.codex-wrap .codex-head h1 { color: var(--ink); }
+.codex-wrap .codex-head h1 {
+  color: var(--ink);
+  font-size: clamp(2rem, 3.2vw, 3.2rem);
+}
 .codex-wrap .codex-head-copy > p:last-child { color: rgba(16, 24, 39, 0.64); }
 .codex-wrap .codex-quickstats > div {
   border-color: rgba(16, 24, 39, 0.1);
@@ -2741,7 +2746,7 @@ kbd {
 .codex-wrap .codex-detail::before { color: rgba(16, 24, 39, 0.035); }
 .codex-wrap .codex-detail h2 {
   color: var(--ink);
-  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+  font-size: clamp(1.8rem, 2.2vw, 2.3rem);
   line-height: 1.12;
 }
 .codex-wrap .codex-index { color: rgba(16, 24, 39, 0.42); }
@@ -2754,7 +2759,7 @@ kbd {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
   flex: 1;
   min-height: 0;
   margin-top: 10px;
@@ -2792,9 +2797,9 @@ kbd {
   bottom: -0.16em;
 }
 .codex-card-grid .codex-rule .rule-label {
-  margin-bottom: 4px;
+  margin-bottom: 5px;
   color: rgba(16, 24, 39, 0.5);
-  font-size: 0.58rem;
+  font-size: 0.64rem;
 }
 .rule-code {
   display: block;
@@ -2811,16 +2816,16 @@ kbd {
 .codex-card-grid .codex-rule .mini-flag { width: 24px; height: 15px; }
 .codex-card-grid .codex-rule p {
   margin: 0;
-  color: rgba(16, 24, 39, 0.78);
-  font-size: 0.75rem;
-  line-height: 1.34;
+  color: rgba(16, 24, 39, 0.8);
+  font-size: 0.82rem;
+  line-height: 1.4;
 }
 .codex-card-grid .codex-why-card {
   border-left: 3px solid var(--gold-deep);
   background: rgba(224, 177, 93, 0.16);
-  color: rgba(16, 24, 39, 0.76);
-  font-size: 0.82rem;
-  line-height: 1.4;
+  color: rgba(16, 24, 39, 0.78);
+  font-size: 0.86rem;
+  line-height: 1.42;
 }
 .codex-card-grid .codex-why-card strong { color: var(--gold-deep); }
 .codex-section-card,
@@ -2828,7 +2833,7 @@ kbd {
   border: 1px solid rgba(16, 24, 39, 0.1);
   background: rgba(255, 255, 255, 0.6);
 }
-.codex-related { grid-column: span 2; }
+.codex-related { grid-column: 1 / -1; }
 .glance-label {
   display: block;
   margin-bottom: 6px;
@@ -2853,17 +2858,19 @@ kbd {
   font-size: 0.78rem;
   line-height: 1.4;
 }
-.related-links { display: flex; flex-direction: column; gap: 4px; }
+.related-links { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; }
 .related-link {
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 4px 7px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 6px 9px;
   border: 1px solid rgba(16, 24, 39, 0.08);
   border-radius: 7px;
   background: #fff;
   color: var(--ink);
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   text-align: left;
   cursor: pointer;
   transition: 0.15s;
@@ -2877,13 +2884,29 @@ kbd {
   background: var(--cat-color, var(--gold));
 }
 
-@media (max-height: 600px) {
-  .related-link:nth-child(n + 3) { display: none; }
+@media (min-height: 641px) {
+  .codex-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1.28fr) minmax(0, 0.72fr) auto;
+  }
+  .codex-card-grid .codex-why-card { grid-column: 1 / -1; }
+  .codex-card-grid .codex-rule,
+  .codex-card-grid .codex-why-card { padding: 9px 11px; }
+  .codex-card-grid .codex-rule p { font-size: 0.9rem; line-height: 1.45; }
+  .codex-card-grid .codex-why-card { font-size: 0.88rem; line-height: 1.4; }
+  .codex-card-grid .codex-rule .rule-label { font-size: 0.68rem; }
+  .rule-code { font-size: clamp(2rem, 2.8vw, 2.8rem); }
+  .codex-card-grid .codex-related { padding: 8px 10px; }
+  .related-link { font-size: 0.82rem; padding: 4px 7px; }
+}
+
+@media (max-height: 640px) {
+  .codex-card-grid { grid-template-rows: minmax(0, 1fr) auto; }
+  .codex-card-grid .codex-related { display: flex; }
 }
 
 @media (max-height: 520px) {
   .codex-card-grid { grid-template-rows: minmax(0, 1fr); }
-  .codex-card-grid .codex-section-card,
   .codex-card-grid .codex-related { display: none; }
 }
 
@@ -2899,9 +2922,9 @@ kbd {
   .codex-card-grid { gap: 7px; margin-top: 6px; }
   .codex-card-grid .codex-rule,
   .codex-card-grid .codex-why-card { padding: 7px 9px; }
-  .codex-card-grid .codex-rule .rule-label { margin-bottom: 3px; font-size: 0.54rem; }
-  .codex-card-grid .codex-rule p { font-size: 0.8rem; line-height: 1.34; }
-  .codex-card-grid .codex-why-card { font-size: 0.8rem; line-height: 1.34; }
+  .codex-card-grid .codex-rule .rule-label { margin-bottom: 3px; font-size: 0.56rem; }
+  .codex-card-grid .codex-rule p { font-size: 0.84rem; line-height: 1.38; }
+  .codex-card-grid .codex-why-card { font-size: 0.86rem; line-height: 1.38; }
   .codex-card-grid .codex-rule::after { font-size: clamp(3.5rem, 12vh, 6rem); }
 }
 
