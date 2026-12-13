@@ -568,11 +568,23 @@
         '<span class="fa-text">' + escapeHtml(correctAnswer) + "</span></div>";
     }
     if (feedbackText) {
-      const parts = question.exp[state.lang]
+      const sentences = question.exp[state.lang]
         .split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý“"(])/u)
         .filter(Boolean);
-      feedbackText.innerHTML = parts.map((part) => {
-        const match = part.match(/^([^:]{1,24}):\s*(.*)$/);
+      const countryPrefix = /^(Spain|France|España|Francia)\b[^:]{0,40}:/;
+      let lines = sentences;
+
+      if (sentences.length && countryPrefix.test(sentences[0])) {
+        lines = [];
+        sentences.forEach((sentence) => {
+          if (countryPrefix.test(sentence)) lines.push(sentence);
+          else if (lines.length) lines[lines.length - 1] += " " + sentence;
+          else lines.push(sentence);
+        });
+      }
+
+      feedbackText.innerHTML = lines.map((part) => {
+        const match = part.match(/^([^:]{1,40}):\s*(.*)$/);
         const line = match
           ? "<strong>" + escapeHtml(match[1]) + ":</strong> " + escapeHtml(match[2])
           : escapeHtml(part);
